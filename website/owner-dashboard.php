@@ -16,7 +16,7 @@ $user_email = $_SESSION['user_email'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Owner Dashboard | Luxestay</title>
+    <title>Owner Dashboard | Trivago</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
@@ -96,7 +96,7 @@ $user_email = $_SESSION['user_email'];
         .room-type { color: #6B7280; margin-bottom: 8px; display: inline-block; padding: 2px 10px; background: #F3F4F6; border-radius: 20px; font-size: 12px; }
         .room-price { font-size: 24px; font-weight: 700; color: #A08B7A; margin: 12px 0; }
         .room-price small { font-size: 14px; font-weight: normal; }
-        .room-details { display: flex; gap: 16px; margin: 12px 0; font-size: 13px; color: #6B7280; }
+        .room-details { display: flex; gap: 16px; margin: 12px 0; font-size: 13px; color: #6B7280; flex-wrap: wrap; }
         .room-actions { display: flex; gap: 12px; margin-top: 16px; border-top: 1px solid #E5E7EB; padding-top: 16px; }
         .room-actions button { flex: 1; }
         
@@ -151,10 +151,18 @@ $user_email = $_SESSION['user_email'];
         .submit-btn:hover { background: #8B7665; }
         
         .bookings-table { background: white; border-radius: 20px; overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-top: 20px; }
-        .bookings-table table { width: 100%; border-collapse: collapse; }
+        .bookings-table table { width: 100%; border-collapse: collapse; min-width: 800px; }
         .bookings-table th { padding: 16px 12px; text-align: left; background: #F9FAFB; font-weight: 600; color: #374151; border-bottom: 1px solid #E5E7EB; }
-        .bookings-table td { padding: 14px 12px; border-bottom: 1px solid #F3F4F6; }
+        .bookings-table td { padding: 14px 12px; border-bottom: 1px solid #F3F4F6; vertical-align: top; }
         .bookings-table tr:hover { background: #F9FAFB; }
+        .booking-room-detail { font-size: 12px; color: #6B7280; margin-top: 4px; }
+        
+        .performance-table-container { background: white; border-radius: 20px; overflow-x: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-top: 20px; }
+        .performance-table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        .performance-table th { padding: 14px 12px; text-align: left; background: #F9FAFB; font-weight: 600; color: #374151; border-bottom: 1px solid #E5E7EB; }
+        .performance-table td { padding: 12px 12px; border-bottom: 1px solid #F3F4F6; }
+        .performance-table tr:hover { background: #F9FAFB; }
+        .rating-stars { color: #FBBF24; font-size: 14px; }
         
         .loading { text-align: center; padding: 60px; color: #6B7280; }
         .empty-state { text-align: center; padding: 60px; background: white; border-radius: 20px; color: #6B7280; }
@@ -176,8 +184,8 @@ $user_email = $_SESSION['user_email'];
     <div class="top-nav">
         <div class="nav-container">
             <a href="#" class="logo">
-                <div class="logo-icon">L</div>
-                <span class="logo-text">Luxestay</span>
+                <div class="logo-icon">T</div>
+                <span class="logo-text">Trivago</span>
             </a>
             <div class="nav-tabs">
                 <button class="nav-tab active" onclick="showPage('dashboard')">Dashboard</button>
@@ -205,7 +213,7 @@ $user_email = $_SESSION['user_email'];
                 <div class="stat-card stat-total"><h3>🏨 Total Hotels</h3><div class="stat-number" id="totalHotels">0</div></div>
                 <div class="stat-card stat-approved"><h3>✅ Approved</h3><div class="stat-number" id="approvedHotels">0</div></div>
                 <div class="stat-card stat-pending"><h3>⏳ Pending</h3><div class="stat-number" id="pendingHotels">0</div></div>
-                <div class="stat-card stat-revenue"><h3>💰 Lifetime Revenue</h3><div class="stat-number" id="totalRevenue">$0</div></div>
+                <div class="stat-card stat-revenue"><h3>💰 Lifetime Revenue</h3><div class="stat-number" id="totalRevenue">₱0</div></div>
             </div>
             
             <div class="section-header">
@@ -252,7 +260,7 @@ $user_email = $_SESSION['user_email'];
                     <input type="hidden" id="roomId">
                     <div class="form-group"><label>Room Number *</label><input type="text" id="roomNumber" placeholder="e.g., 101, 202, Suite A" required></div>
                     <div class="form-group"><label>Room Type *</label><select id="roomType" required><option value="Standard">Standard</option><option value="Deluxe">Deluxe</option><option value="Suite">Suite</option><option value="Presidential">Presidential</option><option value="Family">Family</option><option value="Executive">Executive</option></select></div>
-                    <div class="form-group"><label>Price per Night (USD) *</label><input type="number" id="roomPrice" placeholder="e.g., 199" required></div>
+                    <div class="form-group"><label>Price per Night (₱) *</label><input type="number" id="roomPrice" placeholder="e.g., 3500" required></div>
                     <div class="form-group"><label>Max Guests</label><input type="number" id="roomCapacity" value="2" min="1" max="10"></div>
                     <div class="form-group"><label>Floor</label><input type="number" id="roomFloor" placeholder="Floor number"></div>
                     <div class="form-group"><label>Room Image URL</label><input type="url" id="roomImage" placeholder="https://..."></div>
@@ -275,7 +283,7 @@ $user_email = $_SESSION['user_email'];
                 <div class="stat-card"><h3>📈 Total Bookings</h3><div class="stat-number" id="totalBookings">0</div></div>
                 <div class="stat-card"><h3>👥 Total Guests</h3><div class="stat-number" id="totalGuests">0</div></div>
                 <div class="stat-card"><h3>⭐ Average Rating</h3><div class="stat-number" id="avgRating">0.0</div></div>
-                <div class="stat-card"><h3>💰 Lifetime Revenue</h3><div class="stat-number" id="analyticsRevenue">$0</div></div>
+                <div class="stat-card"><h3>💰 Lifetime Revenue</h3><div class="stat-number" id="analyticsRevenue">₱0</div></div>
             </div>
             
             <div class="section-header">
@@ -308,7 +316,7 @@ $user_email = $_SESSION['user_email'];
         </div>
     </div>
 
-    <!-- Add/Edit Hotel Modal (NO PRICE FIELD) -->
+    <!-- Add/Edit Hotel Modal -->
     <div id="hotelModal" class="modal">
         <div class="modal-content">
             <div class="modal-header"><h2 id="modalTitle">Add New Hotel</h2><button class="close-modal" onclick="closeHotelModal()">&times;</button></div>
@@ -368,8 +376,14 @@ $user_email = $_SESSION['user_email'];
         function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
         
         function formatDate(dateString) {
+            if (!dateString || dateString === 'Invalid Date') return 'N/A';
             const date = new Date(dateString);
+            if (isNaN(date.getTime())) return 'N/A';
             return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        
+        function formatCurrency(amount) {
+            return '₱' + (amount || 0).toLocaleString();
         }
         
         function showPage(page) {
@@ -382,22 +396,25 @@ $user_email = $_SESSION['user_email'];
             for (let i = 0; i < tabs.length; i++) {
                 tabs[i].classList.remove('active');
             }
-            event.target.classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
             if (page === 'my-hotels') loadMyHotels();
             else if (page === 'analytics') loadAnalytics();
             else loadDashboard();
         }
         
         // Room Image Preview
-        document.getElementById('roomImage').addEventListener('input', function() {
-            const url = this.value;
-            const previewDiv = document.getElementById('roomImagePreview');
-            if (url) {
-                previewDiv.innerHTML = '<img src="' + url + '" onerror="this.src=\'https://via.placeholder.com/200x150?text=Invalid+URL\'">';
-            } else {
-                previewDiv.innerHTML = '';
-            }
-        });
+        const roomImageInput = document.getElementById('roomImage');
+        if (roomImageInput) {
+            roomImageInput.addEventListener('input', function() {
+                const url = this.value;
+                const previewDiv = document.getElementById('roomImagePreview');
+                if (url && previewDiv) {
+                    previewDiv.innerHTML = '<img src="' + url + '" onerror="this.src=\'https://via.placeholder.com/200x150?text=Invalid+URL\'">';
+                } else if (previewDiv) {
+                    previewDiv.innerHTML = '';
+                }
+            });
+        }
         
         // ========== HOTEL FUNCTIONS ==========
         async function loadDashboard() {
@@ -426,7 +443,7 @@ $user_email = $_SESSION['user_email'];
                 document.getElementById('totalHotels').textContent = total;
                 document.getElementById('approvedHotels').textContent = approved;
                 document.getElementById('pendingHotels').textContent = pending;
-                document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toLocaleString();
+                document.getElementById('totalRevenue').textContent = formatCurrency(totalRevenue);
                 let recentHtml = '';
                 if (recentHotels.length > 0) {
                     recentHtml = '<div class="recent-hotels-grid">';
@@ -434,7 +451,7 @@ $user_email = $_SESSION['user_email'];
                         const hotel = recentHotels[i];
                         const statusClass = hotel.status === 'approved' ? 'status-approved' : 'status-pending';
                         const statusText = hotel.status ? hotel.status.toUpperCase() : 'PENDING';
-                        recentHtml += '<div class="recent-hotel-card"><img class="recent-hotel-img" src="' + hotel.image + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'100\\\' height=\\\'100\\\' viewBox=\\\'0 0 100 100\\\'%3E%3Crect width=\\\'100\\\' height=\\\'100\\\' fill=\\\'%23cccccc\\\'/%3E%3Ctext x=\\\'50%25\\\' y=\\\'50%25\\\' text-anchor=\\\'middle\\\' fill=\\\'%23666666\\\'%3ENo%20Image%3C/text%3E%3C/svg%3E\'"><div class="recent-hotel-info"><div class="recent-hotel-name">' + escapeHtml(hotel.name) + '</div><div class="recent-hotel-location">📍 ' + escapeHtml(hotel.location) + '</div><span class="recent-hotel-status ' + statusClass + '">' + statusText + '</span></div></div>';
+                        recentHtml += '<div class="recent-hotel-card"><img class="recent-hotel-img" src="' + (hotel.image || '') + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'100\\\' height=\\\'100\\\' viewBox=\\\'0 0 100 100\\\'%3E%3Crect width=\\\'100\\\' height=\\\'100\\\' fill=\\\'%23cccccc\\\'/%3E%3Ctext x=\\\'50%25\\\' y=\\\'50%25\\\' text-anchor=\\\'middle\\\' fill=\\\'%23666666\\\'%3ENo%20Image%3C/text%3E%3C/svg%3E\'"><div class="recent-hotel-info"><div class="recent-hotel-name">' + escapeHtml(hotel.name) + '</div><div class="recent-hotel-location">📍 ' + escapeHtml(hotel.location) + '</div><span class="recent-hotel-status ' + statusClass + '">' + statusText + '</span></div></div>';
                     }
                     recentHtml += '</div>';
                 } else { recentHtml = '<div class="empty-state">No hotels yet. Click "My Hotels" to add one!</div>'; }
@@ -466,7 +483,7 @@ $user_email = $_SESSION['user_email'];
                         const hotel = hotels[i];
                         const statusClass = hotel.status === 'approved' ? 'status-approved' : (hotel.status === 'rejected' ? 'status-rejected' : 'status-pending');
                         const statusText = hotel.status ? hotel.status.toUpperCase() : 'PENDING';
-                        hotelsHtml += '<div class="hotel-card"><img src="' + hotel.image + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'100%25\\\' height=\\\'100%25\\\' viewBox=\\\'0 0 400 200\\\'%3E%3Crect width=\\\'400\\\' height=\\\'200\\\' fill=\\\'%23cccccc\\\'/%3E%3Ctext x=\\\'50%25\\\' y=\\\'50%25\\\' text-anchor=\\\'middle\\\' fill=\\\'%23666666\\\'%3ENo%20Image%3C/text%3E%3C/svg%3E\'"><div class="info"><h3>' + escapeHtml(hotel.name) + '</h3><div class="location">📍 ' + escapeHtml(hotel.location) + '</div><div class="description">' + (hotel.description || 'No description') + '</div><div style="margin:12px 0;"><span class="recent-hotel-status ' + statusClass + '">' + statusText + '</span></div><div class="card-actions"><button class="edit-btn" onclick="openEditHotelModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\', \'' + escapeHtml(hotel.location).replace(/'/g, "\\'") + '\', \'' + (hotel.description || '').replace(/'/g, "\\'") + '\', ' + hotel.rating + ', \'' + hotel.image + '\', \'' + (hotel.amenities || []).join(', ').replace(/'/g, "\\'") + '\')">Edit</button><button class="delete-btn" onclick="deleteHotel(\'' + hotel.id + '\')">Delete</button><button class="manage-rooms-btn" onclick="openRoomsModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\')">🏨 Manage Rooms</button></div></div></div>';
+                        hotelsHtml += '<div class="hotel-card"><img src="' + (hotel.image || '') + '" onerror="this.src=\'data:image/svg+xml,%3Csvg xmlns=\\\'http://www.w3.org/2000/svg\\\' width=\\\'100%25\\\' height=\\\'100%25\\\' viewBox=\\\'0 0 400 200\\\'%3E%3Crect width=\\\'400\\\' height=\\\'200\\\' fill=\\\'%23cccccc\\\'/%3E%3Ctext x=\\\'50%25\\\' y=\\\'50%25\\\' text-anchor=\\\'middle\\\' fill=\\\'%23666666\\\'%3ENo%20Image%3C/text%3E%3C/svg%3E\'"><div class="info"><h3>' + escapeHtml(hotel.name) + '</h3><div class="location">📍 ' + escapeHtml(hotel.location) + '</div><div class="description">' + (hotel.description || 'No description') + '</div><div style="margin:12px 0;"><span class="recent-hotel-status ' + statusClass + '">' + statusText + '</span></div><div class="card-actions"><button class="edit-btn" onclick="openEditHotelModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\', \'' + escapeHtml(hotel.location).replace(/'/g, "\\'") + '\', \'' + (hotel.description || '').replace(/'/g, "\\'") + '\', ' + hotel.rating + ', \'' + (hotel.image || '') + '\', \'' + ((hotel.amenities || []).join(', ')).replace(/'/g, "\\'") + '\')">Edit</button><button class="delete-btn" onclick="deleteHotel(\'' + hotel.id + '\')">Delete</button><button class="manage-rooms-btn" onclick="openRoomsModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\')">🏨 Manage Rooms</button></div></div></div>';
                     }
                     hotelsHtml += '</div>';
                     document.getElementById('myHotelsContainer').innerHTML = statsHtml + hotelsHtml;
@@ -543,7 +560,7 @@ $user_email = $_SESSION['user_email'];
             finally { submitBtn.disabled = false; submitBtn.textContent = 'Save Hotel'; }
         });
         
-        // ========== ROOM FUNCTIONS WITH PICTURES AND PRICES ==========
+        // ========== ROOM FUNCTIONS ==========
         async function openRoomsModal(hotelId, hotelName) {
             currentHotelIdForRooms = hotelId;
             document.getElementById('roomsModalTitle').textContent = 'Manage Rooms - ' + hotelName;
@@ -568,14 +585,14 @@ $user_email = $_SESSION['user_email'];
                             '<div class="room-info">' +
                                 '<div class="room-number">Room ' + escapeHtml(room.room_number) + '</div>' +
                                 '<div class="room-type">' + escapeHtml(room.room_type) + '</div>' +
-                                '<div class="room-price">$' + (room.price || '0') + ' <small>/night</small></div>' +
+                                '<div class="room-price">' + formatCurrency(room.price || 0) + ' <small>/night</small></div>' +
                                 '<div class="room-details">' +
                                     '<span>👥 Max ' + (room.capacity || 2) + ' guests</span>' +
                                     '<span>📍 Floor ' + (room.floor || 'N/A') + '</span>' +
                                 '</div>' +
                                 '<div class="room-details"><small>' + (room.description || 'No description') + '</small></div>' +
                                 '<div class="room-actions">' +
-                                    '<button class="edit-btn" onclick="openEditRoomModal(\'' + hotelId + '\', \'' + room.id + '\', \'' + escapeHtml(room.room_number).replace(/'/g, "\\'") + '\', \'' + escapeHtml(room.room_type).replace(/'/g, "\\'") + '\', ' + (room.price || 0) + ', ' + (room.capacity || 2) + ', ' + (room.floor || 0) + ', \'' + (room.image || '') + '\', \'' + (room.description || '').replace(/'/g, "\\'") + '\', \'' + (room.status || 'active') + '\')">Edit</button>' +
+                                    '<button class="edit-btn" onclick="openEditRoomModal(\'' + hotelId + '\', \'' + room.id + '\', \'' + escapeHtml(room.room_number).replace(/'/g, "\\'") + '\', \'' + escapeHtml(room.room_type).replace(/'/g, "\\'") + '\', ' + (room.price || 0) + ', ' + (room.capacity || 2) + ', ' + (room.floor || 0) + ', \'' + (room.image || '').replace(/'/g, "\\'") + '\', \'' + (room.description || '').replace(/'/g, "\\'") + '\', \'' + (room.status || 'active') + '\')">Edit</button>' +
                                     '<button class="delete-btn" onclick="deleteRoom(\'' + hotelId + '\', \'' + room.id + '\')">Delete</button>' +
                                 '</div>' +
                             '</div>' +
@@ -617,9 +634,9 @@ $user_email = $_SESSION['user_email'];
             document.getElementById('roomDescription').value = description || '';
             document.getElementById('roomStatus').value = status || 'active';
             const previewDiv = document.getElementById('roomImagePreview');
-            if (image) {
+            if (image && previewDiv) {
                 previewDiv.innerHTML = '<img src="' + image + '" onerror="this.src=\'https://via.placeholder.com/200x150?text=Invalid+URL\'">';
-            } else {
+            } else if (previewDiv) {
                 previewDiv.innerHTML = '';
             }
             document.getElementById('roomModal').style.display = 'flex';
@@ -676,7 +693,7 @@ $user_email = $_SESSION['user_email'];
                     const room = doc.data();
                     const option = document.createElement('option');
                     option.value = doc.id;
-                    option.textContent = 'Room ' + room.room_number + ' - ' + room.room_type + ' ($' + (room.price || 0) + '/night)';
+                    option.textContent = 'Room ' + room.room_number + ' - ' + room.room_type + ' (' + formatCurrency(room.price || 0) + '/night)';
                     roomSelect.appendChild(option);
                 });
             } catch(error) { console.error(error); }
@@ -689,7 +706,6 @@ $user_email = $_SESSION['user_email'];
                 document.getElementById('calendarContainer').innerHTML = '<div class="loading">Select a room to view availability calendar</div>';
                 return;
             }
-            const hotelId = document.getElementById('calendarHotelSelect').value;
             const bookingsSnapshot = await db.collection('bookings').where('room_id', '==', roomId).get();
             currentRoomBookings = [];
             bookingsSnapshot.forEach(doc => { currentRoomBookings.push(doc.data()); });
@@ -697,6 +713,7 @@ $user_email = $_SESSION['user_email'];
         }
         
         function isDateInRange(date, checkIn, checkOut) {
+            if (!checkIn || !checkOut) return false;
             const currentDate = new Date(date);
             const start = new Date(checkIn);
             const end = new Date(checkOut);
@@ -725,7 +742,7 @@ $user_email = $_SESSION['user_email'];
                 let isBooked = false;
                 let bookingInfo = null;
                 for (const booking of currentRoomBookings) {
-                    if (isDateInRange(dateStr, booking.check_in_date, booking.check_out_date)) {
+                    if (booking.check_in_date && booking.check_out_date && isDateInRange(dateStr, booking.check_in_date, booking.check_out_date)) {
                         isBooked = true;
                         bookingInfo = booking;
                         break;
@@ -735,7 +752,7 @@ $user_email = $_SESSION['user_email'];
                 if (isBooked && bookingInfo) {
                     statusClass = 'booked';
                     badgeHtml = `<div class="booking-badge booked">📅 Booked</div>`;
-                    tooltipHtml = `<div class="booking-tooltip">${escapeHtml(bookingInfo.user_name)}: ${formatDate(bookingInfo.check_in_date)} (2PM) → ${formatDate(bookingInfo.check_out_date)} (11AM)</div>`;
+                    tooltipHtml = `<div class="booking-tooltip">${escapeHtml(bookingInfo.user_name || 'Guest')}: ${formatDate(bookingInfo.check_in_date)} (2PM) → ${formatDate(bookingInfo.check_out_date)} (11AM)</div>`;
                 } else if (day.isCurrentMonth) {
                     statusClass = 'available';
                     badgeHtml = `<div class="booking-badge partial">✅ Available</div>`;
@@ -763,7 +780,7 @@ $user_email = $_SESSION['user_email'];
                 hotels.forEach(hotel => { if (hotel.status === 'approved') { const option = document.createElement('option'); option.value = hotel.id; option.textContent = hotel.name + ' (' + hotel.location + ')'; select.appendChild(option); } });
                 const approvedHotels = hotels.filter(function(h) { return h.status === 'approved'; });
                 let totalBookings = 0, totalGuests = 0, totalRating = 0, totalRevenue = 0;
-                let allBookings = [], hotelRevenues = [], hotelNames = [], hotelRatings = [];
+                let allBookings = [], hotelRevenues = [], hotelNames = [], hotelRatings = [], hotelBookingCounts = [];
                 let monthlyBookings = {};
                 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
                 const today = new Date();
@@ -772,9 +789,11 @@ $user_email = $_SESSION['user_email'];
                     const hotel = approvedHotels[i];
                     const bookingsSnapshot = await db.collection('bookings').where('hotel_id', '==', hotel.id).get();
                     let hotelRevenue = 0;
+                    let hotelBookingCount = 0;
                     bookingsSnapshot.forEach(function(doc) {
                         const booking = doc.data();
                         allBookings.push(booking);
+                        hotelBookingCount++;
                         totalBookings++;
                         totalGuests += booking.guests || 2;
                         hotelRevenue += booking.total_price || 0;
@@ -789,46 +808,77 @@ $user_email = $_SESSION['user_email'];
                     hotelRevenues.push(hotelRevenue);
                     hotelNames.push(hotel.name);
                     hotelRatings.push(hotel.rating || 0);
+                    hotelBookingCounts.push(hotelBookingCount);
                 }
                 const avgRating = approvedHotels.length > 0 ? (totalRating / approvedHotels.length).toFixed(1) : 0;
                 document.getElementById('totalBookings').textContent = totalBookings;
                 document.getElementById('totalGuests').textContent = totalGuests;
                 document.getElementById('avgRating').textContent = avgRating;
-                document.getElementById('analyticsRevenue').textContent = '$' + totalRevenue.toLocaleString();
+                document.getElementById('analyticsRevenue').textContent = formatCurrency(totalRevenue);
+                
                 if (revenueChart) revenueChart.destroy();
                 if (trendsChart) trendsChart.destroy();
                 if (statusChart) statusChart.destroy();
                 if (ratingsChart) ratingsChart.destroy();
+                
                 const ctx1 = document.getElementById('revenueChart').getContext('2d');
-                revenueChart = new Chart(ctx1, { type: 'bar', data: { labels: hotelNames, datasets: [{ label: 'Revenue ($)', data: hotelRevenues, backgroundColor: 'rgba(160,139,122,0.8)', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: function(context) { return '$' + context.raw.toLocaleString(); } } } } } });
+                revenueChart = new Chart(ctx1, { type: 'bar', data: { labels: hotelNames.slice(0, 5), datasets: [{ label: 'Revenue (₱)', data: hotelRevenues.slice(0, 5), backgroundColor: 'rgba(160,139,122,0.8)', borderRadius: 8 }] }, options: { responsive: true, maintainAspectRatio: true, plugins: { legend: { position: 'top' }, tooltip: { callbacks: { label: function(context) { return formatCurrency(context.raw); } } } } } });
+                
                 const ctx2 = document.getElementById('trendsChart').getContext('2d');
                 trendsChart = new Chart(ctx2, { type: 'line', data: { labels: Object.keys(monthlyBookings), datasets: [{ label: 'Bookings', data: Object.values(monthlyBookings), borderColor: '#A08B7A', backgroundColor: 'rgba(160,139,122,0.1)', fill: true, tension: 0.4, pointBackgroundColor: '#A08B7A', pointBorderColor: 'white', pointRadius: 5 }] }, options: { responsive: true } });
+                
                 const pendingCount = hotels.filter(h => h.status === 'pending').length;
                 const approvedCountStatus = hotels.filter(h => h.status === 'approved').length;
                 const rejectedCount = hotels.filter(h => h.status === 'rejected').length;
                 const ctx3 = document.getElementById('statusChart').getContext('2d');
                 statusChart = new Chart(ctx3, { type: 'doughnut', data: { labels: ['Approved', 'Pending', 'Rejected'], datasets: [{ data: [approvedCountStatus, pendingCount, rejectedCount], backgroundColor: ['#10B981', '#F59E0B', '#EF4444'], borderWidth: 0 }] }, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
+                
                 const ctx4 = document.getElementById('ratingsChart').getContext('2d');
                 ratingsChart = new Chart(ctx4, { type: 'radar', data: { labels: hotelNames.slice(0, 5), datasets: [{ label: 'Rating (0-5)', data: hotelRatings.slice(0, 5), backgroundColor: 'rgba(160,139,122,0.2)', borderColor: '#A08B7A', pointBackgroundColor: '#A08B7A', pointBorderColor: 'white', pointRadius: 5 }] }, options: { responsive: true, scales: { r: { min: 0, max: 5, ticks: { stepSize: 1 } } } } });
+                
+                // Hotel Performance Table
                 if (approvedHotels.length > 0) {
-                    let tableHtml = '<div class="bookings-table"><tr><thead><tr><th>Hotel Name</th><th>Location</th><th>Total Bookings</th><th>Rating</th><th>Total Revenue</th><tr></thead><tbody>';
+                    let tableHtml = '<div class="performance-table-container"><table class="performance-table"><thead><tr><th>Hotel Name</th><th>Location</th><th>Total Bookings</th><th>Rating</th><th>Total Revenue</th></tr></thead><tbody>';
                     for (let i = 0; i < approvedHotels.length; i++) {
                         const hotel = approvedHotels[i];
                         const hotelRevenue = hotelRevenues[i] || 0;
-                        const bookingCount = allBookings.filter(b => b.hotel_id === hotel.id).length;
-                        tableHtml += `<tr><td><strong>${escapeHtml(hotel.name)}</strong></td><td>${escapeHtml(hotel.location)}</td><td>${bookingCount}</td><td><span style="color:#FBBF24;">★</span> ${hotel.rating || 0}</td><td style="color:#A08B7A; font-weight:600;">$${hotelRevenue.toLocaleString()}</td></tr>`;
+                        const bookingCount = hotelBookingCounts[i] || 0;
+                        const fullStars = Math.floor(hotel.rating || 0);
+                        const halfStar = (hotel.rating || 0) - fullStars >= 0.5;
+                        let starsHtml = '';
+                        for (let s = 0; s < fullStars; s++) starsHtml += '★';
+                        if (halfStar) starsHtml += '½';
+                        for (let s = starsHtml.length; s < 5; s++) starsHtml += '☆';
+                        tableHtml += `<tr>
+                            <td><strong>${escapeHtml(hotel.name)}</strong></td>
+                            <td>${escapeHtml(hotel.location)}</td>
+                            <td>${bookingCount}</td>
+                            <td><span class="rating-stars">${starsHtml}</span> ${hotel.rating || 0}</td>
+                            <td style="color:#A08B7A; font-weight:600;">${formatCurrency(hotelRevenue)}</td>
+                        </tr>`;
                     }
-                    tableHtml += '</tbody></div>';
+                    tableHtml += '</tbody>}</div>';
                     document.getElementById('analyticsTable').innerHTML = tableHtml;
                 } else { document.getElementById('analyticsTable').innerHTML = '<div class="empty-state">No approved hotels yet.</div>'; }
+                
+                // Recent Bookings Table
                 if (allBookings.length > 0) {
                     allBookings.sort(function(a,b) { return new Date(b.booking_date) - new Date(a.booking_date); });
-                    let bookingsHtml = '<div class="bookings-table"></table><thead><tr><th>Guest</th><th>Hotel / Room</th><th>Check In</th><th>Check Out</th><th>Guests</th><th>Total</th></tr></thead><tbody>';
+                    let bookingsHtml = '<div class="bookings-table"><table><thead><tr><th>Guest</th><th>Hotel / Room</th><th>Check In</th><th>Check Out</th><th>Guests</th><th>Total</th></tr></thead><tbody>';
                     for (let i = 0; i < Math.min(allBookings.length, 20); i++) {
                         const b = allBookings[i];
-                        bookingsHtml += `<tr><td>${escapeHtml(b.user_name)}<br><small>${escapeHtml(b.user_email)}</small></td><td><strong>${escapeHtml(b.hotel_name)}</strong><br><small>Room ${escapeHtml(b.room_number)} (${escapeHtml(b.room_type)})</small></td><td>${formatDate(b.check_in_date)}<br><small>2:00 PM</small></td><td>${formatDate(b.check_out_date)}<br><small>11:00 AM</small></td><td>${b.guests}</td><td style="color:#A08B7A; font-weight:600;">$${b.total_price.toLocaleString()}</td></tr>`;
+                        const checkInFormatted = formatDate(b.check_in_date);
+                        const checkOutFormatted = formatDate(b.check_out_date);
+                        bookingsHtml += `<tr>
+                            <td><strong>${escapeHtml(b.user_name || 'Guest')}</strong><br><small>${escapeHtml(b.user_email || '')}</small></td>
+                            <td><strong>${escapeHtml(b.hotel_name || 'N/A')}</strong><br><small class="booking-room-detail">Room ${escapeHtml(b.room_number || '?')} (${escapeHtml(b.room_type || 'Standard')})</small></td>
+                            <td>${checkInFormatted}<br><small>2:00 PM</small></td>
+                            <td>${checkOutFormatted}<br><small>11:00 AM</small></td>
+                            <td>${b.guests || 2}</td>
+                            <td style="color:#A08B7A; font-weight:600;">${formatCurrency(b.total_price || 0)}</td>
+                        </tr>`;
                     }
-                    bookingsHtml += '</tbody></div>';
+                    bookingsHtml += '</tbody>}</div>';
                     document.getElementById('ownerBookingsContainer').innerHTML = bookingsHtml;
                 } else { document.getElementById('ownerBookingsContainer').innerHTML = '<div class="empty-state">No bookings yet.</div>'; }
             } catch(error) { console.error(error); }
