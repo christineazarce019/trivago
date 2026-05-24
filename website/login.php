@@ -25,6 +25,7 @@
         input:focus { outline: none; border-color: #A08B7A; background: white; }
         .btn { width: 100%; padding: 14px; background: #A08B7A; color: white; border: none; border-radius: 40px; font-size: 16px; font-weight: 600; cursor: pointer; }
         .btn:hover { background: #8B7665; }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; }
         .error { background: #FEE2E2; color: #DC2626; padding: 12px; border-radius: 16px; margin-bottom: 20px; font-size: 14px; }
         .success { background: #D4F5F0; color: #00A699; padding: 12px; border-radius: 16px; margin-bottom: 20px; font-size: 14px; }
         .back-link { text-align: center; margin-top: 24px; }
@@ -55,7 +56,7 @@
                     <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
                     <div class="form-group"><label>I want to</label>
                         <select id="role">
-                            <option value="user">Book hotels as a traveler</option>
+                            <option value="traveller">Book hotels as a traveler</option>
                             <option value="owner">List my hotels as a business owner</option>
                         </select>
                     </div>
@@ -65,9 +66,31 @@
         </div>
         <div class="back-link"><a href="index.php">← Back to home</a></div>
     </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
     <script>
-        const API_URL = 'http://localhost/TRIVAGO/api';
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAOrynwjsSc5wV9wffOAQwDTJ_jqlfg-fY",
+            authDomain: "trivago-hotel-booking.firebaseapp.com",
+            databaseURL: "https://trivago-hotel-booking-default-rtdb.firebaseio.com",
+            projectId: "trivago-hotel-booking",
+            storageBucket: "trivago-hotel-booking.firebasestorage.app",
+            messagingSenderId: "583688036856",
+            appId: "1:583688036856:web:a354e7704d7a0804e9360d"
+        };
         
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        
+const API_URL = 'http://localhost/TRIVAGO/api';     
+   
         function showMessage(message, isError = true) {
             const container = document.getElementById('messageContainer');
             container.innerHTML = `<div class="${isError ? 'error' : 'success'}">${message}</div>`;
@@ -87,47 +110,131 @@
             }
         }
         
+        // SIGN IN
         document.getElementById('signinForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const email = document.getElementById('signinEmail').value;
+            const password = document.getElementById('signinPassword').value;
+            const submitBtn = e.target.querySelector('button');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+            
             try {
-                const response = await fetch(`${API_URL}/auth.php?action=signin`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: document.getElementById('signinEmail').value, password: document.getElementById('signinPassword').value })
-                });
-                const data = await response.json();
-                if (data.success) {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                // Get user data from Firestore
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                
+                if (userDoc.exists) {
+                    const userData = userDoc.data();
+                    const role = userData.role;
+                    const name = `${userData.first_name} ${userData.last_name}`;
+                    
+                    // Set PHP session
+                    await fetch(`${API_URL}/set-session.php`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: user.uid,
+                            email: email,
+                            name: name,
+                            role: role
+                        })
+                    });
+                    
                     showMessage('Login successful! Redirecting...', false);
-                    if (data.data.role === 'admin') setTimeout(() => window.location.href = 'admin.php', 1000);
-                    else if (data.data.role === 'owner') setTimeout(() => window.location.href = 'owner-dashboard.php', 1000);
-                    else setTimeout(() => window.location.href = 'index.php', 1000);
-                } else showMessage(data.message);
-            } catch (error) { showMessage('Network error. Please try again.'); }
+                    
+                    setTimeout(() => {
+                        if (role === 'owner') {
+                            window.location.href = 'owner-dashboard.php';
+                        } else {
+                            window.location.href = 'index.php';
+                        }
+                    }, 1000);
+                } else {
+                    showMessage('User data not found. Please contact support.');
+                }
+                
+            } catch (error) {
+                console.error(error);
+                if (error.code === 'auth/user-not-found') {
+                    showMessage('No account found with this email');
+                } else if (error.code === 'auth/wrong-password') {
+                    showMessage('Incorrect password');
+                } else {
+                    showMessage(error.message || 'Login failed');
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign In';
+            }
         });
         
+        // SIGN UP - Fixed version with better error handling
         document.getElementById('signupForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const role = document.getElementById('role').value;
+            const submitBtn = e.target.querySelector('button');
+            
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating account...';
+            
             try {
-                const response = await fetch(`${API_URL}/auth.php?action=signup`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ 
-                        first_name: document.getElementById('firstName').value, 
-                        last_name: document.getElementById('lastName').value, 
-                        email: document.getElementById('regEmail').value, 
-                        password: document.getElementById('regPassword').value,
-                        role: document.getElementById('role').value
-                    })
-                });
-                const data = await response.json();
-                if (data.success) {
-                    showMessage('Account created! Please sign in.', false);
-                    // Clear form and switch to sign in panel
-                    document.getElementById('regEmail').value = '';
-                    document.getElementById('regPassword').value = '';
-                    document.getElementById('firstName').value = '';
-                    document.getElementById('lastName').value = '';
-                    showPanel('signin');
-                } else showMessage(data.message);
-            } catch (error) { showMessage('Network error. Please try again.'); }
+                // 1. Create user in Firebase Auth
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+                
+                console.log('User created:', user.uid);
+                
+                // 2. Save user data to Firestore
+                const userData = {
+                    first_name: firstName,
+                    last_name: lastName,
+                    email: email,
+                    role: role,
+                    created_at: new Date().toISOString(),
+                    status: 'active'
+                };
+                
+                await db.collection('users').doc(user.uid).set(userData);
+                console.log('User data saved to Firestore');
+                
+                showMessage('Account created successfully! Please sign in.', false);
+                
+                // 3. Sign out
+                await auth.signOut();
+                
+                // 4. Clear form
+                document.getElementById('regEmail').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('firstName').value = '';
+                document.getElementById('lastName').value = '';
+                
+                // 5. Switch to sign in panel
+                showPanel('signin');
+                
+            } catch (error) {
+                console.error('Signup error:', error);
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    showMessage('Email already registered. Please sign in instead.');
+                } else if (error.code === 'auth/weak-password') {
+                    showMessage('Password should be at least 6 characters');
+                } else if (error.code === 'permission-denied') {
+                    showMessage('Firestore permission denied. Please check your security rules.');
+                } else {
+                    showMessage(error.message || 'Registration failed. Please try again.');
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create account';
+            }
         });
     </script>
 </body>
