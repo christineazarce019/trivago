@@ -15,7 +15,7 @@ $user_id = $_SESSION['user_id'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard | Luxestay</title>
+    <title>Admin Dashboard | Trivago</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -98,8 +98,8 @@ $user_id = $_SESSION['user_id'];
     <div class="top-nav">
         <div class="nav-container">
             <a href="admin.php" class="logo">
-                <div class="logo-icon">L</div>
-                <span class="logo-text">Luxestay Admin</span>
+                <div class="logo-icon">T</div>
+                <span class="logo-text">Trivago Admin</span>
             </a>
             <div class="nav-links">
                 <a href="index.php">Home</a>
@@ -220,7 +220,7 @@ $user_id = $_SESSION['user_id'];
                         <div class="stat-card" style="margin-bottom:20px;"><h3>💰 Total Platform Revenue</h3><div class="stat-number" style="color:#A08B7A;">$${totalRevenue.toLocaleString()}</div></div>
                         <div class="bookings-table"><table><thead><tr><th>Guest</th><th>Hotel</th><th>Check In</th><th>Check Out</th><th>Guests</th><th>Nights</th><th>Total</th></tr></thead><tbody>
                         ${bookings.map(b => `<tr><td>${escapeHtml(b.user_name)}<br><small>${escapeHtml(b.user_email)}</small></td><td>${escapeHtml(b.hotel_name)}</td><td>${b.check_in}</td><td>${b.check_out}</td><td>${b.guests}</td><td>${b.nights}</td><td style="color:#A08B7A; font-weight:600;">$${b.total_price}</td></tr>`).join('')}
-                        </tbody></table></div>`;
+                        </tbody>}</div>`;
                 } else { document.getElementById('hotelsContainer').innerHTML = '<div class="empty-state">No bookings yet</div>'; }
                 loadStats();
             } catch (error) { console.error(error); document.getElementById('hotelsContainer').innerHTML = '<div class="empty-state">Error loading bookings</div>'; }

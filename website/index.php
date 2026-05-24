@@ -338,7 +338,6 @@ if (isset($_SESSION['user_role'])) {
         .price-summary p { display: flex; justify-content: space-between; margin-bottom: 8px; }
         .price-summary .total { font-weight: 700; font-size: 18px; color: #A08B7A; border-top: 1px solid #D1C5B8; padding-top: 8px; margin-top: 4px; }
         
-        /* Payment Methods Styles */
         .payment-methods { margin: 16px 0; }
         .payment-option { display: flex; align-items: center; padding: 12px; border: 2px solid #E5E7EB; border-radius: 12px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s; }
         .payment-option:hover { border-color: #A08B7A; background: #FAF8F5; }
@@ -351,7 +350,6 @@ if (isset($_SESSION['user_role'])) {
         .card-row { display: flex; gap: 12px; margin-bottom: 12px; }
         .card-row .form-group { flex: 1; margin-bottom: 0; }
         
-        /* Invoice Modal */
         .invoice-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1200; justify-content: center; align-items: center; }
         .invoice-content { background: white; border-radius: 24px; padding: 0; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto; }
         .invoice-header { background: #A08B7A; color: white; padding: 24px; border-radius: 24px 24px 0 0; display: flex; justify-content: space-between; align-items: center; }
@@ -493,11 +491,11 @@ if (isset($_SESSION['user_role'])) {
                             <div id="autocomplete-list" class="autocomplete-items"></div>
                         </div>
                         <div class="search-field">
-                            <label>Check‑in</label>
+                            <label>Check&#8209;in</label>
                             <input type="text" name="check_in" id="checkIn" placeholder="Select date">
                         </div>
                         <div class="search-field">
-                            <label>Check‑out</label>
+                            <label>Check&#8209;out</label>
                             <input type="text" name="check_out" id="checkOut" placeholder="Select date">
                         </div>
                         <div class="search-field">
@@ -532,7 +530,7 @@ if (isset($_SESSION['user_role'])) {
     <div class="section" style="background:#F0EBE3;" id="hotelsSection">
         <div class="container">
             <div class="section-header">
-                <div><h2 class="section-title">Available Hotels</h2><p id="searchResultInfo" style="color:#8B7E72; font-size:14px;">Hand‑picked luxury accommodations across the Philippines</p></div>
+                <div><h2 class="section-title">Available Hotels</h2><p id="searchResultInfo" style="color:#8B7E72; font-size:14px;">Handpicked luxury accommodations across the Philippines</p></div>
             </div>
             <div id="hotels-grid" class="hotels-grid">
                 <div class="loading">Loading hotels...</div>
@@ -546,7 +544,6 @@ if (isset($_SESSION['user_role'])) {
 
     <div id="toastContainer" class="toast-container"></div>
 
-    <!-- Hotel Details Modal -->
     <div id="hotelDetailsModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -565,7 +562,6 @@ if (isset($_SESSION['user_role'])) {
         </div>
     </div>
 
-    <!-- Booking Modal with Payment Methods -->
     <div id="bookingModal" class="booking-modal">
         <div class="booking-modal-content">
             <div class="booking-modal-header">
@@ -579,28 +575,12 @@ if (isset($_SESSION['user_role'])) {
                 <input type="hidden" id="bookingHotelName">
                 <input type="hidden" id="bookingPricePerNight">
                 <input type="hidden" id="roomCapacity" value="2">
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input type="text" id="bookingName" required>
-                </div>
-                <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" id="bookingEmail" required>
-                </div>
-                <div class="form-group">
-                    <label>Phone Number</label>
-                    <input type="tel" id="bookingPhone" required>
-                </div>
-                <div class="form-group">
-                    <label>Check-in Date</label>
-                    <input type="text" id="bookingCheckIn" placeholder="Select check-in date" readonly>
-                </div>
-                <div class="form-group">
-                    <label>Check-out Date</label>
-                    <input type="text" id="bookingCheckOut" placeholder="Select check-out date" readonly>
-                </div>
-                <div class="form-group">
-                    <label>Number of Guests</label>
+                <div class="form-group"><label>Full Name</label><input type="text" id="bookingName" required></div>
+                <div class="form-group"><label>Email</label><input type="email" id="bookingEmail" required></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" id="bookingPhone" required></div>
+                <div class="form-group"><label>Check-in Date</label><input type="text" id="bookingCheckIn" placeholder="Select check-in date" readonly></div>
+                <div class="form-group"><label>Check-out Date</label><input type="text" id="bookingCheckOut" placeholder="Select check-out date" readonly></div>
+                <div class="form-group"><label>Number of Guests</label>
                     <div class="guest-counter">
                         <button type="button" onclick="decrementGuests()">−</button>
                         <span id="guestCountDisplay">2</span>
@@ -609,8 +589,6 @@ if (isset($_SESSION['user_role'])) {
                     </div>
                     <small style="display:block; margin-top:5px; color:#8B7E72;">Extra guest beyond room capacity: ₱1,000 per night</small>
                 </div>
-                
-                <!-- Payment Methods -->
                 <div class="payment-methods">
                     <label style="font-size: 14px; font-weight: 600; margin-bottom: 8px; display: block;">Payment Method *</label>
                     <div class="payment-option" onclick="selectPaymentMethod('credit_card')">
@@ -633,8 +611,6 @@ if (isset($_SESSION['user_role'])) {
                         <span class="payment-icon">🏦</span>
                         <label for="payment_bank">Bank Transfer</label>
                     </div>
-                    
-                    <!-- Credit Card Fields -->
                     <div id="creditCardFields" class="credit-card-fields">
                         <div class="card-row">
                             <div class="form-group"><label>Card Number</label><input type="text" id="cardNumber" placeholder="1234 5678 9012 3456"></div>
@@ -646,7 +622,6 @@ if (isset($_SESSION['user_role'])) {
                         </div>
                     </div>
                 </div>
-                
                 <div id="bookingAvailability" class="availability"></div>
                 <div id="priceSummary" class="price-summary" style="display: none;">
                     <p><span>Room rate: ₱<span id="summaryPricePerNight">0</span> x <span id="summaryNights">0</span> nights</span><span>₱<span id="summarySubtotal">0</span></span></p>
@@ -658,16 +633,13 @@ if (isset($_SESSION['user_role'])) {
         </div>
     </div>
 
-    <!-- Invoice Modal -->
     <div id="invoiceModal" class="invoice-modal">
         <div class="invoice-content">
             <div class="invoice-header">
                 <h2>🏨 Booking Invoice & Receipt</h2>
                 <button class="close-invoice" onclick="closeInvoiceModal()">&times;</button>
             </div>
-            <div class="invoice-body" id="invoiceBody">
-                <!-- Invoice content will be populated dynamically -->
-            </div>
+            <div class="invoice-body" id="invoiceBody"></div>
             <div style="padding: 0 32px 32px 32px;">
                 <button class="print-btn" onclick="printInvoice()">🖨️ Print Receipt / Save as PDF</button>
             </div>
@@ -706,17 +678,18 @@ if (isset($_SESSION['user_role'])) {
             const toast = document.createElement('div');
             toast.className = `toast toast-${type}`;
             let icon = '';
-            switch(type) {
-                case 'success': icon = '✅'; break;
-                case 'error': icon = '❌'; break;
-                case 'warning': icon = '⚠️'; break;
-                default: icon = 'ℹ️';
-            }
+            if (type === 'success') icon = '✅';
+            else if (type === 'error') icon = '❌';
+            else if (type === 'warning') icon = '⚠️';
+            else icon = 'ℹ️';
             toast.innerHTML = `<div class="toast-icon">${icon}</div><div class="toast-content"><div class="toast-title">${escapeHtml(title)}</div><div class="toast-message">${escapeHtml(message)}</div></div><button class="toast-close" onclick="this.parentElement.remove()">×</button>`;
             toast.addEventListener('click', (e) => { if (e.target.className !== 'toast-close') toast.remove(); });
             container.appendChild(toast);
             setTimeout(() => {
-                if (toast.parentElement) { toast.style.animation = 'fadeOut 0.3s ease-out'; setTimeout(() => toast.remove(), 300); }
+                if (toast.parentElement) {
+                    toast.style.animation = 'fadeOut 0.3s ease-out';
+                    setTimeout(() => toast.remove(), 300);
+                }
             }, duration);
         }
         
@@ -728,11 +701,8 @@ if (isset($_SESSION['user_role'])) {
             options.forEach(opt => opt.classList.remove('selected'));
             if (event && event.currentTarget) event.currentTarget.classList.add('selected');
             const creditFields = document.getElementById('creditCardFields');
-            if (method === 'credit_card') {
-                creditFields.classList.add('active');
-            } else {
-                creditFields.classList.remove('active');
-            }
+            if (method === 'credit_card') creditFields.classList.add('active');
+            else creditFields.classList.remove('active');
         }
         
         function generateInvoiceNumber() {
@@ -744,8 +714,7 @@ if (isset($_SESSION['user_role'])) {
             const bookingDate = new Date().toLocaleString('en-US', { dateStyle: 'full', timeStyle: 'short' });
             const checkInDate = new Date(booking.check_in_date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             const checkOutDate = new Date(booking.check_out_date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            
-            const invoiceHtml = `
+            let invoiceHtml = `
                 <div class="invoice-section">
                     <h3>🏢 TRIVAGO HOTEL BOOKING</h3>
                     <div class="invoice-row"><span>Invoice Number:</span><strong>${invoiceNumber}</strong></div>
@@ -799,29 +768,12 @@ if (isset($_SESSION['user_role'])) {
         function printInvoice() {
             const invoiceContent = document.getElementById('invoiceBody').innerHTML;
             const printWindow = window.open('', '_blank');
-            printWindow.document.write(`
-                <html><head><title>Trivago Booking Invoice</title>
-                <style>
-                    body { font-family: 'Inter', sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; }
-                    .invoice-section { margin-bottom: 24px; }
-                    .invoice-section h3 { color: #A08B7A; border-bottom: 2px solid #F0EBE3; padding-bottom: 8px; margin-bottom: 16px; }
-                    .invoice-row { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 4px 0; }
-                    .invoice-total { border-top: 2px solid #E5E7EB; margin-top: 16px; padding-top: 16px; font-weight: 700; font-size: 18px; }
-                    @media print { body { margin: 0; padding: 20px; } .print-btn { display: none; } }
-                </style>
-                </head><body>${invoiceContent}<div style="text-align: center; margin-top: 32px;"><p>Thank you for choosing Trivago!</p></div></body></html>
-            `);
+            printWindow.document.write(`<html><head><title>Trivago Booking Invoice</title><style>body { font-family: 'Inter', sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; } .invoice-section { margin-bottom: 24px; } .invoice-section h3 { color: #A08B7A; border-bottom: 2px solid #F0EBE3; padding-bottom: 8px; margin-bottom: 16px; } .invoice-row { display: flex; justify-content: space-between; margin-bottom: 8px; padding: 4px 0; } .invoice-total { border-top: 2px solid #E5E7EB; margin-top: 16px; padding-top: 16px; font-weight: 700; font-size: 18px; } @media print { body { margin: 0; padding: 20px; } .print-btn { display: none; } }</style></head><body>${invoiceContent}<div style="text-align: center; margin-top: 32px;"><p>Thank you for choosing Trivago!</p></div></body></html>`);
             printWindow.document.close();
             printWindow.print();
         }
         
-        const philippineDestinations = [
-            "Boracay", "Palawan", "El Nido", "Coron", "Cebu", "Bohol", "Siargao", "Banaue",
-            "Vigan", "Tagaytay", "Batangas", "Puerto Galera", "Davao", "Camiguin", "Iloilo",
-            "Baguio", "La Union", "Zambales", "Subic", "Panglao", "Moalboal", "Oslob",
-            "Malapascua", "Siquijor", "Bicol", "Mayon Volcano", "Caramoan", "Kalibo",
-            "Dumaguete", "Cagayan de Oro", "Samal Island", "Dinagat Islands"
-        ];
+        const philippineDestinations = ["Boracay", "Palawan", "El Nido", "Coron", "Cebu", "Bohol", "Siargao", "Banaue", "Vigan", "Tagaytay", "Batangas", "Puerto Galera", "Davao", "Camiguin", "Iloilo", "Baguio", "La Union", "Zambales", "Subic", "Panglao", "Moalboal", "Oslob", "Malapascua", "Siquijor", "Bicol", "Mayon Volcano", "Caramoan", "Kalibo", "Dumaguete", "Cagayan de Oro", "Samal Island", "Dinagat Islands"];
         
         auth.onAuthStateChanged((user) => {
             currentUser = user;
@@ -831,8 +783,7 @@ if (isset($_SESSION['user_role'])) {
             }
         });
         
-        let checkInPicker, checkOutPicker;
-        let bookingCheckInPicker, bookingCheckOutPicker;
+        let checkInPicker, checkOutPicker, bookingCheckInPicker, bookingCheckOutPicker;
         
         function initDatePickers() {
             const today = new Date();
@@ -840,25 +791,9 @@ if (isset($_SESSION['user_role'])) {
             tomorrow.setDate(tomorrow.getDate() + 1);
             const dayAfter = new Date(today);
             dayAfter.setDate(dayAfter.getDate() + 2);
-            
-            checkInPicker = flatpickr("#checkIn", {
-                dateFormat: "Y-m-d", minDate: today, defaultDate: tomorrow,
-                onChange: function(selectedDates, dateStr) {
-                    if (checkOutPicker) {
-                        checkOutPicker.set('minDate', dateStr);
-                        if (checkOutPicker.selectedDates[0] && checkOutPicker.selectedDates[0] <= selectedDates[0]) {
-                            const newCheckOut = new Date(selectedDates[0]);
-                            newCheckOut.setDate(newCheckOut.getDate() + 1);
-                            checkOutPicker.setDate(newCheckOut);
-                        }
-                    }
-                }
-            });
+            checkInPicker = flatpickr("#checkIn", { dateFormat: "Y-m-d", minDate: today, defaultDate: tomorrow, onChange: function(selectedDates, dateStr) { if (checkOutPicker) { checkOutPicker.set('minDate', dateStr); if (checkOutPicker.selectedDates[0] && checkOutPicker.selectedDates[0] <= selectedDates[0]) { const newCheckOut = new Date(selectedDates[0]); newCheckOut.setDate(newCheckOut.getDate() + 1); checkOutPicker.setDate(newCheckOut); } } } });
             checkOutPicker = flatpickr("#checkOut", { dateFormat: "Y-m-d", minDate: tomorrow, defaultDate: dayAfter });
-            bookingCheckInPicker = flatpickr("#bookingCheckIn", {
-                dateFormat: "Y-m-d", minDate: today,
-                onChange: function() { if (bookingCheckOutPicker) { bookingCheckOutPicker.set('minDate', this.input.value); } updatePriceAndAvailability(); }
-            });
+            bookingCheckInPicker = flatpickr("#bookingCheckIn", { dateFormat: "Y-m-d", minDate: today, onChange: function() { if (bookingCheckOutPicker) bookingCheckOutPicker.set('minDate', this.input.value); updatePriceAndAvailability(); } });
             bookingCheckOutPicker = flatpickr("#bookingCheckOut", { dateFormat: "Y-m-d", minDate: tomorrow, onChange: function() { updatePriceAndAvailability(); } });
         }
         
@@ -875,21 +810,14 @@ if (isset($_SESSION['user_role'])) {
         }
         
         async function loadDestinations() {
-            const destinationImages = {
-                "Boracay": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&h=280&fit=crop",
-                "Palawan": "https://images.unsplash.com/photo-1586836570653-0611c74188c7?w=400&h=280&fit=crop",
-                "El Nido": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400&h=280&fit=crop",
-                "Coron": "https://images.unsplash.com/photo-1562866914-0743697f130f?w=400&h=280&fit=crop",
-                "Cebu": "https://images.unsplash.com/photo-1586864387967-d3ef6bec8b6a?w=400&h=280&fit=crop",
-                "Bohol": "https://images.unsplash.com/photo-1586864387967-d3ef6bec8b6a?w=400&h=280&fit=crop",
-                "Siargao": "https://images.unsplash.com/photo-1604755096942-9e016a66b40d?w=400&h=280&fit=crop",
-                "Baguio": "https://images.unsplash.com/photo-1547606376-6b5b4c34a762?w=400&h=280&fit=crop"
-            };
+            const destinationImages = { "Boracay": "https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=400&h=280&fit=crop", "Palawan": "https://images.unsplash.com/photo-1586836570653-0611c74188c7?w=400&h=280&fit=crop", "El Nido": "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=400&h=280&fit=crop", "Coron": "https://images.unsplash.com/photo-1562866914-0743697f130f?w=400&h=280&fit=crop", "Cebu": "https://images.unsplash.com/photo-1586864387967-d3ef6bec8b6a?w=400&h=280&fit=crop", "Bohol": "https://images.unsplash.com/photo-1586864387967-d3ef6bec8b6a?w=400&h=280&fit=crop", "Siargao": "https://images.unsplash.com/photo-1604755096942-9e016a66b40d?w=400&h=280&fit=crop", "Baguio": "https://images.unsplash.com/photo-1547606376-6b5b4c34a762?w=400&h=280&fit=crop" };
             const topDestinations = philippineDestinations.slice(0, 8);
-            const destinationsHtml = topDestinations.map((dest, index) => {
-                const imgUrl = destinationImages[dest] || `https://picsum.photos/400/280?random=${index}`;
-                return '<div class="dest-card" onclick="searchByDestination(\'' + dest.replace(/'/g, "\\'") + '\')"><img src="' + imgUrl + '" alt="' + dest + '" onerror="this.src=\'https://picsum.photos/400/280?random=' + index + '\'"><div class="dest-info"><h3>' + escapeHtml(dest) + '</h3><p>📍 Top tourist destination</p></div></div>';
-            }).join('');
+            let destinationsHtml = '';
+            for (let i = 0; i < topDestinations.length; i++) {
+                const dest = topDestinations[i];
+                const imgUrl = destinationImages[dest] || `https://picsum.photos/400/280?random=${i}`;
+                destinationsHtml += `<div class="dest-card" onclick="searchByDestination('${dest.replace(/'/g, "\\'")}')"><img src="${imgUrl}" alt="${dest}" onerror="this.src='https://picsum.photos/400/280?random=${i}'"><div class="dest-info"><h3>${escapeHtml(dest)}</h3><p>📍 Top tourist destination</p></div></div>`;
+            }
             document.getElementById('destinations-grid').innerHTML = destinationsHtml;
         }
         
@@ -936,7 +864,7 @@ if (isset($_SESSION['user_role'])) {
                 });
                 allRooms[hotelId] = rooms;
                 hotel.rooms = rooms;
-                if (rooms.length > 0) hotel.minPrice = Math.min.apply(null, rooms.map(r => r.price || 0));
+                if (rooms.length > 0) hotel.minPrice = Math.min(...rooms.map(r => r.price || 0));
                 return rooms;
             } catch (error) {
                 console.error('Error loading rooms:', hotelId, error);
@@ -966,9 +894,9 @@ if (isset($_SESSION['user_role'])) {
             let roomsHtml = '';
             if (rooms.length > 0) {
                 for (let r = 0; r < rooms.length; r++) {
-                    let room = rooms[r];
-                    let roomImage = room.image || DEFAULT_IMAGE;
-                    roomsHtml += '<div class="room-card-modal"><img src="' + roomImage + '" onerror="this.src=\'' + DEFAULT_IMAGE + '\'"><div class="room-info"><div class="room-number">Room ' + escapeHtml(room.room_number) + '</div><div class="room-type">' + escapeHtml(room.room_type) + '</div><div class="room-price">₱' + (room.price || 0) + ' <span style="font-size:12px;">/night</span></div><div class="room-details">👥 Max ' + (room.capacity || 2) + ' guests | 📍 Floor ' + (room.floor || 'N/A') + '</div><div class="room-details">' + (room.description ? escapeHtml(room.description.substring(0, 80)) + (room.description.length > 80 ? '...' : '') : 'No description') + '</div><button class="book-now-btn" onclick="closeHotelDetailsModal(); openBookingModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\', \'' + room.id + '\', \'' + escapeHtml(room.room_number).replace(/'/g, "\\'") + '\', ' + (room.price || 0) + ', ' + (room.capacity || 2) + ')">Book Now</button></div></div>';
+                    const room = rooms[r];
+                    const roomImage = room.image || DEFAULT_IMAGE;
+                    roomsHtml += `<div class="room-card-modal"><img src="${roomImage}" onerror="this.src='${DEFAULT_IMAGE}'"><div class="room-info"><div class="room-number">Room ${escapeHtml(room.room_number)}</div><div class="room-type">${escapeHtml(room.room_type)}</div><div class="room-price">₱${(room.price || 0)} <span style="font-size:12px;">/night</span></div><div class="room-details">👥 Max ${(room.capacity || 2)} guests | 📍 Floor ${(room.floor || 'N/A')}</div><div class="room-details">${(room.description ? escapeHtml(room.description.substring(0, 80)) + (room.description.length > 80 ? '...' : '') : 'No description')}</div><button class="book-now-btn" onclick="closeHotelDetailsModal(); openBookingModal('${hotel.id}', '${escapeHtml(hotel.name).replace(/'/g, "\\'")}', '${room.id}', '${escapeHtml(room.room_number).replace(/'/g, "\\'")}', ${(room.price || 0)}, ${(room.capacity || 2)})">Book Now</button></div></div>`;
                 }
                 document.getElementById('modalRoomsContainer').innerHTML = roomsHtml;
             } else {
@@ -980,88 +908,66 @@ if (isset($_SESSION['user_role'])) {
         function closeHotelDetailsModal() { document.getElementById('hotelDetailsModal').style.display = 'none'; }
         
         function displayHotels(hotels) {
-            if (!hotels || hotels.length === 0) {
-                document.getElementById('hotels-grid').innerHTML = '<div class="no-results">No hotels found. Try a different destination in the Philippines!</div>';
-                return;
-            }
+            if (!hotels || hotels.length === 0) { document.getElementById('hotels-grid').innerHTML = '<div class="no-results">No hotels found. Try a different destination in the Philippines!</div>'; return; }
             let hotelsHtml = '';
             for (let h = 0; h < hotels.length; h++) {
-                let hotel = hotels[h];
-                let rooms = allRooms[hotel.id] || [];
-                let hotelImage = hotel.image && hotel.image !== '' ? hotel.image : DEFAULT_IMAGE;
+                const hotel = hotels[h];
+                const rooms = allRooms[hotel.id] || [];
+                const hotelImage = (hotel.image && hotel.image !== '') ? hotel.image : DEFAULT_IMAGE;
                 let roomsPreview = '';
                 for (let r = 0; r < Math.min(rooms.length, 2); r++) {
-                    let room = rooms[r];
-                    roomsPreview += '<div class="room-item"><div class="room-info"><h4>' + escapeHtml(room.room_type) + ' - Room ' + escapeHtml(room.room_number) + '</h4><p>₱' + (room.price || 0) + '/night | 👥 Max ' + (room.capacity || 2) + '</p></div><button class="btn-book-room" onclick="event.stopPropagation(); openBookingModal(\'' + hotel.id + '\', \'' + escapeHtml(hotel.name).replace(/'/g, "\\'") + '\', \'' + room.id + '\', \'' + escapeHtml(room.room_number).replace(/'/g, "\\'") + '\', ' + (room.price || 0) + ', ' + (room.capacity || 2) + ')">Book</button></div>';
+                    const room = rooms[r];
+                    roomsPreview += `<div class="room-item"><div class="room-info"><h4>${escapeHtml(room.room_type)} - Room ${escapeHtml(room.room_number)}</h4><p>₱${(room.price || 0)}/night | 👥 Max ${(room.capacity || 2)}</p></div><button class="btn-book-room" onclick="event.stopPropagation(); openBookingModal('${hotel.id}', '${escapeHtml(hotel.name).replace(/'/g, "\\'")}', '${room.id}', '${escapeHtml(room.room_number).replace(/'/g, "\\'")}', ${(room.price || 0)}, ${(room.capacity || 2)})">Book</button></div>`;
                 }
-                hotelsHtml += '<div class="hotel-card" onclick="openHotelDetailsModal(\'' + hotel.id + '\')"><img src="' + hotelImage + '" alt="' + escapeHtml(hotel.name) + '" onerror="this.src=\'' + DEFAULT_IMAGE + '\'"><div class="hotel-info"><h3 class="hotel-name">' + escapeHtml(hotel.name) + '</h3><p class="hotel-location">📍 ' + escapeHtml(hotel.location) + '</p>' + (hotel.description ? '<p class="hotel-description">' + escapeHtml(hotel.description.substring(0, 100)) + (hotel.description.length > 100 ? '...' : '') + '</p>' : '') + '<div class="rating"><span class="stars">';
+                hotelsHtml += `<div class="hotel-card" onclick="openHotelDetailsModal('${hotel.id}')"><img src="${hotelImage}" alt="${escapeHtml(hotel.name)}" onerror="this.src='${DEFAULT_IMAGE}'"><div class="hotel-info"><h3 class="hotel-name">${escapeHtml(hotel.name)}</h3><p class="hotel-location">📍 ${escapeHtml(hotel.location)}</p>${(hotel.description ? '<p class="hotel-description">' + escapeHtml(hotel.description.substring(0, 100)) + (hotel.description.length > 100 ? '...' : '') + '</p>' : '')}<div class="rating"><span class="stars">`;
                 let rating = hotel.rating || 0;
                 for (let s = 0; s < Math.floor(rating); s++) hotelsHtml += '★';
-                for (let s = hotelsHtml.length - (hotelsHtml.match(/★/g) || []).length; s < 5; s++) hotelsHtml += '☆';
-                hotelsHtml += '</span><span>' + rating + '/5</span></div><div class="amenities">';
+                let starCount = (hotelsHtml.match(/★/g) || []).length;
+                for (let s = starCount; s < 5; s++) hotelsHtml += '☆';
+                hotelsHtml += `</span><span>${rating}/5</span></div><div class="amenities">`;
                 let amenities = hotel.amenities || [];
-                for (let a = 0; a < Math.min(amenities.length, 4); a++) hotelsHtml += '<span class="amenity">' + escapeHtml(amenities[a]) + '</span>';
-                hotelsHtml += '</div>';
+                for (let a = 0; a < Math.min(amenities.length, 4); a++) hotelsHtml += `<span class="amenity">${escapeHtml(amenities[a])}</span>`;
+                hotelsHtml += `</div>`;
                 if (rooms.length > 0) {
-                    hotelsHtml += '<div class="rooms-container"><div style="font-size:13px; font-weight:600; margin-bottom:8px;">Quick Book:</div>' + roomsPreview;
-                    if (rooms.length > 2) hotelsHtml += '<div style="text-align:center; margin-top:8px;"><button class="btn-view-details" onclick="event.stopPropagation(); openHotelDetailsModal(\'' + hotel.id + '\')">View all ' + rooms.length + ' rooms →</button></div>';
-                    hotelsHtml += '</div>';
-                } else {
-                    hotelsHtml += '<div class="rooms-container" style="color:#999; font-size:13px;">No rooms available yet</div>';
-                }
-                hotelsHtml += '</div></div>';
+                    hotelsHtml += `<div class="rooms-container"><div style="font-size:13px; font-weight:600; margin-bottom:8px;">Quick Book:</div>${roomsPreview}`;
+                    if (rooms.length > 2) hotelsHtml += `<div style="text-align:center; margin-top:8px;"><button class="btn-view-details" onclick="event.stopPropagation(); openHotelDetailsModal('${hotel.id}')">View all ${rooms.length} rooms →</button></div>`;
+                    hotelsHtml += `</div>`;
+                } else { hotelsHtml += `<div class="rooms-container" style="color:#999; font-size:13px;">No rooms available yet</div>`; }
+                hotelsHtml += `</div></div>`;
             }
             document.getElementById('hotels-grid').innerHTML = hotelsHtml;
         }
         
         function filterHotelsByDestination(destination) {
-            if (!destination || destination === '') {
-                displayHotels(allHotels);
-                updateSearchResultInfo(allHotels.length);
-                return;
-            }
-            let searchTerm = destination.toLowerCase();
-            let filtered = [];
+            if (!destination || destination === '') { displayHotels(allHotels); updateSearchResultInfo(allHotels.length); return; }
+            const searchTerm = destination.toLowerCase();
+            const filtered = [];
             for (let i = 0; i < allHotels.length; i++) {
-                let hotel = allHotels[i];
-                if ((hotel.location && hotel.location.toLowerCase().indexOf(searchTerm) !== -1) ||
-                    (hotel.name && hotel.name.toLowerCase().indexOf(searchTerm) !== -1)) {
-                    filtered.push(hotel);
-                }
+                const hotel = allHotels[i];
+                if ((hotel.location && hotel.location.toLowerCase().indexOf(searchTerm) !== -1) || (hotel.name && hotel.name.toLowerCase().indexOf(searchTerm) !== -1)) filtered.push(hotel);
             }
             displayHotels(filtered);
             updateSearchResultInfo(filtered.length, destination);
         }
         
         function updateSearchResultInfo(count, searchTerm) {
-            let infoEl = document.getElementById('searchResultInfo');
-            if (searchTerm && searchTerm !== '') {
-                infoEl.innerHTML = 'Found ' + count + ' hotel' + (count !== 1 ? 's' : '') + ' in "' + escapeHtml(searchTerm) + '"';
-            } else {
-                infoEl.innerHTML = 'Showing ' + count + ' luxury accommodation' + (count !== 1 ? 's' : '') + ' across the Philippines';
-            }
+            const infoEl = document.getElementById('searchResultInfo');
+            if (searchTerm && searchTerm !== '') { infoEl.innerHTML = 'Found ' + count + ' hotel' + (count !== 1 ? 's' : '') + ' in "' + escapeHtml(searchTerm) + '"'; }
+            else { infoEl.innerHTML = 'Showing ' + count + ' luxury accommodation' + (count !== 1 ? 's' : '') + ' across the Philippines'; }
         }
         
         function incrementGuests() {
-            let guestInput = document.getElementById('bookingGuests');
+            const guestInput = document.getElementById('bookingGuests');
             let currentVal = parseInt(guestInput.value);
-            let roomCapacity = parseInt(document.getElementById('roomCapacity').value);
-            let maxGuests = Math.max(roomCapacity, 10);
-            if (currentVal < maxGuests) {
-                guestInput.value = currentVal + 1;
-                document.getElementById('guestCountDisplay').innerText = guestInput.value;
-                updatePriceAndAvailability();
-            }
+            const roomCapacity = parseInt(document.getElementById('roomCapacity').value);
+            const maxGuests = Math.max(roomCapacity, 10);
+            if (currentVal < maxGuests) { guestInput.value = currentVal + 1; document.getElementById('guestCountDisplay').innerText = guestInput.value; updatePriceAndAvailability(); }
         }
         
         function decrementGuests() {
-            let guestInput = document.getElementById('bookingGuests');
+            const guestInput = document.getElementById('bookingGuests');
             let currentVal = parseInt(guestInput.value);
-            if (currentVal > 1) {
-                guestInput.value = currentVal - 1;
-                document.getElementById('guestCountDisplay').innerText = guestInput.value;
-                updatePriceAndAvailability();
-            }
+            if (currentVal > 1) { guestInput.value = currentVal - 1; document.getElementById('guestCountDisplay').innerText = guestInput.value; updatePriceAndAvailability(); }
         }
         
         async function updatePriceAndAvailability() {
@@ -1074,64 +980,42 @@ if (isset($_SESSION['user_role'])) {
             if (!roomId || !checkIn || !checkOut) return;
             const isAvailable = await checkRoomAvailability(roomId, checkIn, checkOut);
             const availDiv = document.getElementById('bookingAvailability');
-            if (isAvailable) {
-                availDiv.innerHTML = '<span class="available">✓ Room available! Check-in 2PM, Check-out 11AM</span>';
-                availDiv.className = 'availability available';
-            } else {
-                availDiv.innerHTML = '<span class="unavailable">✗ Room not available for selected dates</span>';
-                availDiv.className = 'availability unavailable';
-            }
+            if (isAvailable) { availDiv.innerHTML = '<span class="available">✓ Room available! Check-in 2PM, Check-out 11AM</span>'; availDiv.className = 'availability available'; }
+            else { availDiv.innerHTML = '<span class="unavailable">✗ Room not available for selected dates</span>'; availDiv.className = 'availability unavailable'; }
             const checkInDate = new Date(checkIn);
             const checkOutDate = new Date(checkOut);
-            const nights = Math.max(1, Math.ceil((checkOutDate - checkInDate) / (1000 * 60 * 60 * 24)));
+            const nights = Math.max(1, Math.ceil((checkOutDate - checkInDate) / 86400000));
             const roomSubtotal = pricePerNight * nights;
             let extraGuests = 0, extraGuestFeeTotal = 0;
-            if (guestCount > roomCapacity) {
-                extraGuests = guestCount - roomCapacity;
-                extraGuestFeeTotal = extraGuests * EXTRA_GUEST_FEE * nights;
-            }
+            if (guestCount > roomCapacity) { extraGuests = guestCount - roomCapacity; extraGuestFeeTotal = extraGuests * EXTRA_GUEST_FEE * nights; }
             const totalPrice = roomSubtotal + extraGuestFeeTotal;
             document.getElementById('summaryPricePerNight').innerText = pricePerNight;
             document.getElementById('summaryNights').innerText = nights;
             document.getElementById('summarySubtotal').innerText = roomSubtotal;
-            if (extraGuests > 0) {
-                document.getElementById('extraGuestRow').style.display = 'flex';
-                document.getElementById('extraGuestCount').innerText = extraGuests;
-                document.getElementById('extraGuestNights').innerText = nights;
-                document.getElementById('extraGuestTotal').innerText = extraGuestFeeTotal;
-            } else {
-                document.getElementById('extraGuestRow').style.display = 'none';
-            }
+            if (extraGuests > 0) { document.getElementById('extraGuestRow').style.display = 'flex'; document.getElementById('extraGuestCount').innerText = extraGuests; document.getElementById('extraGuestNights').innerText = nights; document.getElementById('extraGuestTotal').innerText = extraGuestFeeTotal; }
+            else { document.getElementById('extraGuestRow').style.display = 'none'; }
             document.getElementById('summaryTotal').innerText = totalPrice;
             document.getElementById('priceSummary').style.display = 'block';
         }
         
         async function checkRoomAvailability(roomId, checkIn, checkOut) {
-            let bookingsRef = db.collection('bookings');
-            let q = bookingsRef.where('room_id', '==', roomId);
-            let snapshot = await q.get();
-            let checkInDate = new Date(checkIn);
-            let checkOutDate = new Date(checkOut);
+            const bookingsRef = db.collection('bookings');
+            const q = bookingsRef.where('room_id', '==', roomId);
+            const snapshot = await q.get();
+            const checkInDate = new Date(checkIn);
+            const checkOutDate = new Date(checkOut);
             let isAvailable = true;
             snapshot.forEach(doc => {
-                let booking = doc.data();
-                let bookingCheckIn = new Date(booking.check_in_date);
-                let bookingCheckOut = new Date(booking.check_out_date);
-                if ((checkInDate >= bookingCheckIn && checkInDate < bookingCheckOut) ||
-                    (checkOutDate > bookingCheckIn && checkOutDate <= bookingCheckOut) ||
-                    (checkInDate <= bookingCheckIn && checkOutDate >= bookingCheckOut)) {
-                    isAvailable = false;
-                }
+                const booking = doc.data();
+                const bookingCheckIn = new Date(booking.check_in_date);
+                const bookingCheckOut = new Date(booking.check_out_date);
+                if ((checkInDate >= bookingCheckIn && checkInDate < bookingCheckOut) || (checkOutDate > bookingCheckIn && checkOutDate <= bookingCheckOut) || (checkInDate <= bookingCheckIn && checkOutDate >= bookingCheckOut)) isAvailable = false;
             });
             return isAvailable;
         }
         
         async function openBookingModal(hotelId, hotelName, roomId, roomNumber, price, capacity) {
-            if (!currentUser) {
-                showToast('Sign In Required', 'Please sign in to book a hotel', 'warning', 3000);
-                setTimeout(() => { window.location.href = 'login.php'; }, 1500);
-                return;
-            }
+            if (!currentUser) { showToast('Sign In Required', 'Please sign in to book a hotel', 'warning', 3000); setTimeout(() => { window.location.href = 'login.php'; }, 1500); return; }
             document.getElementById('bookingRoomId').value = roomId;
             document.getElementById('bookingHotelId').value = hotelId;
             document.getElementById('bookingHotelName').value = hotelName;
@@ -1147,166 +1031,92 @@ if (isset($_SESSION['user_role'])) {
             tomorrow.setDate(tomorrow.getDate() + 1);
             const dayAfter = new Date(today);
             dayAfter.setDate(dayAfter.getDate() + 2);
-            if (bookingCheckInPicker) {
-                bookingCheckInPicker.setDate(tomorrow);
-                bookingCheckOutPicker.setDate(dayAfter);
-                bookingCheckOutPicker.set('minDate', tomorrow);
-            }
-            let capacityText = capacity || 2;
-            let extraGuestNote = (capacityText < 6) ? '<small style="display:block; margin-top:5px; color:#A08B7A;">⚠️ Extra guest beyond ' + capacityText + ': ₱' + EXTRA_GUEST_FEE + '/night</small>' : '';
+            if (bookingCheckInPicker) { bookingCheckInPicker.setDate(tomorrow); bookingCheckOutPicker.setDate(dayAfter); bookingCheckOutPicker.set('minDate', tomorrow); }
+            const capacityText = capacity || 2;
+            const extraGuestNote = (capacityText < 6) ? '<small style="display:block; margin-top:5px; color:#A08B7A;">⚠️ Extra guest beyond ' + capacityText + ': ₱' + EXTRA_GUEST_FEE + '/night</small>' : '';
             document.getElementById('bookingDetails').innerHTML = '<div style="background:#F3F4F6; padding:16px; border-radius:12px; margin-bottom:16px;"><h3>🏨 ' + escapeHtml(hotelName) + '</h3><p>🛏️ Room ' + escapeHtml(roomNumber) + '</p><p>💰 ₱' + price + ' per night</p><p>👥 Max capacity: ' + capacityText + ' guests</p>' + extraGuestNote + '</div>';
             document.getElementById('bookingModal').style.display = 'flex';
             setTimeout(() => { updatePriceAndAvailability(); }, 100);
         }
         
-        function closeBookingModal() { 
-            document.getElementById('bookingModal').style.display = 'none'; 
-            document.getElementById('priceSummary').style.display = 'none';
-            selectedPaymentMethod = null;
-            document.getElementById('creditCardFields').classList.remove('active');
-        }
+        function closeBookingModal() { document.getElementById('bookingModal').style.display = 'none'; document.getElementById('priceSummary').style.display = 'none'; selectedPaymentMethod = null; document.getElementById('creditCardFields').classList.remove('active'); }
         
-        // Booking Form Submission with Payment and Invoice
-        let bookingForm = document.getElementById('bookingForm');
+        const bookingForm = document.getElementById('bookingForm');
         if (bookingForm) {
             bookingForm.addEventListener('submit', async function(e) {
                 e.preventDefault();
-                
-                if (!selectedPaymentMethod) {
-                    showToast('Payment Required', 'Please select a payment method', 'warning', 3000);
-                    return;
-                }
-                
+                if (!selectedPaymentMethod) { showToast('Payment Required', 'Please select a payment method', 'warning', 3000); return; }
                 if (selectedPaymentMethod === 'credit_card') {
-                    let cardNumber = document.getElementById('cardNumber').value;
-                    let cardExpiry = document.getElementById('cardExpiry').value;
-                    let cardCvv = document.getElementById('cardCvv').value;
-                    let cardName = document.getElementById('cardName').value;
-                    if (!cardNumber || !cardExpiry || !cardCvv || !cardName) {
-                        showToast('Invalid Card Details', 'Please fill in all credit card information', 'warning', 3000);
-                        return;
-                    }
+                    const cardNumber = document.getElementById('cardNumber').value;
+                    const cardExpiry = document.getElementById('cardExpiry').value;
+                    const cardCvv = document.getElementById('cardCvv').value;
+                    const cardName = document.getElementById('cardName').value;
+                    if (!cardNumber || !cardExpiry || !cardCvv || !cardName) { showToast('Invalid Card Details', 'Please fill in all credit card information', 'warning', 3000); return; }
                 }
-                
-                let roomId = document.getElementById('bookingRoomId').value;
-                let hotelId = document.getElementById('bookingHotelId').value;
-                let hotelName = document.getElementById('bookingHotelName').value;
-                let price = parseInt(document.getElementById('bookingPricePerNight').value);
-                let roomCapacity = parseInt(document.getElementById('roomCapacity').value);
-                let checkIn = document.getElementById('bookingCheckIn').value;
-                let checkOut = document.getElementById('bookingCheckOut').value;
-                let guests = parseInt(document.getElementById('bookingGuests').value);
-                let name = document.getElementById('bookingName').value;
-                let email = document.getElementById('bookingEmail').value;
-                let phone = document.getElementById('bookingPhone').value;
-                
-                if (!checkIn || !checkOut) {
-                    showToast('Missing Information', 'Please select check-in and check-out dates', 'warning', 3000);
-                    return;
-                }
-                
+                const roomId = document.getElementById('bookingRoomId').value;
+                const hotelId = document.getElementById('bookingHotelId').value;
+                const hotelName = document.getElementById('bookingHotelName').value;
+                const price = parseInt(document.getElementById('bookingPricePerNight').value);
+                const roomCapacity = parseInt(document.getElementById('roomCapacity').value);
+                const checkIn = document.getElementById('bookingCheckIn').value;
+                const checkOut = document.getElementById('bookingCheckOut').value;
+                const guests = parseInt(document.getElementById('bookingGuests').value);
+                const name = document.getElementById('bookingName').value;
+                const email = document.getElementById('bookingEmail').value;
+                const phone = document.getElementById('bookingPhone').value;
+                if (!checkIn || !checkOut) { showToast('Missing Information', 'Please select check-in and check-out dates', 'warning', 3000); return; }
                 let roomNumber = '', roomType = '';
-                try {
-                    let roomDoc = await db.collection('hotels').doc(hotelId).collection('rooms').doc(roomId).get();
-                    if (roomDoc.exists) {
-                        roomNumber = roomDoc.data().room_number || '';
-                        roomType = roomDoc.data().room_type || '';
-                    }
-                } catch(e) {}
-                
-                let isAvailable = await checkRoomAvailability(roomId, checkIn, checkOut);
-                if (!isAvailable) { 
-                    showToast('Booking Failed', 'Room is no longer available for the selected dates', 'error', 4000);
-                    return;
-                }
-                
-                let nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / (1000 * 60 * 60 * 24));
-                let roomSubtotal = price * nights;
-                let extraGuests = guests > roomCapacity ? guests - roomCapacity : 0;
-                let extraGuestFeeTotal = extraGuests * EXTRA_GUEST_FEE * nights;
-                let totalPrice = roomSubtotal + extraGuestFeeTotal;
-                
-                showToast('Processing Payment', `Processing your ${selectedPaymentMethod.replace('_', ' ')} payment...`, 'info', 2000);
-                
+                try { const roomDoc = await db.collection('hotels').doc(hotelId).collection('rooms').doc(roomId).get(); if (roomDoc.exists) { roomNumber = roomDoc.data().room_number || ''; roomType = roomDoc.data().room_type || ''; } } catch(e) {}
+                const isAvailable = await checkRoomAvailability(roomId, checkIn, checkOut);
+                if (!isAvailable) { showToast('Booking Failed', 'Room is no longer available for the selected dates', 'error', 4000); return; }
+                const nights = Math.ceil((new Date(checkOut) - new Date(checkIn)) / 86400000);
+                const roomSubtotal = price * nights;
+                const extraGuests = guests > roomCapacity ? guests - roomCapacity : 0;
+                const extraGuestFeeTotal = extraGuests * EXTRA_GUEST_FEE * nights;
+                const totalPrice = roomSubtotal + extraGuestFeeTotal;
+                showToast('Processing Payment', 'Processing your ' + selectedPaymentMethod.replace('_', ' ') + ' payment...', 'info', 2000);
                 setTimeout(async function() {
                     try {
-                        let bookingRef = await db.collection('bookings').add({
-                            room_id: roomId, room_number: roomNumber, room_type: roomType,
-                            hotel_id: hotelId, hotel_name: hotelName, hotel_location: document.getElementById('modalHotelLocation').textContent || '',
-                            user_id: currentUser.uid, user_name: name, user_email: email, user_phone: phone,
-                            check_in_date: checkIn, check_out_date: checkOut,
-                            guests: guests, nights: nights,
-                            price_per_night: price, room_capacity: roomCapacity,
-                            extra_guests: extraGuests, extra_guest_fee_per_night: EXTRA_GUEST_FEE,
-                            extra_guest_total: extraGuestFeeTotal,
-                            total_price: totalPrice,
-                            payment_method: selectedPaymentMethod,
-                            payment_status: 'paid',
-                            status: 'confirmed', 
-                            booking_date: new Date().toISOString()
-                        });
-                        
-                        let paymentMethodDisplay = selectedPaymentMethod === 'credit_card' ? '💳 Credit Card' : 
-                                                   selectedPaymentMethod === 'gcash' ? '📱 GCash' : 
-                                                   selectedPaymentMethod === 'paypal' ? '🅿️ PayPal' : '🏦 Bank Transfer';
-                        
-                        showToast('Payment Successful!', `₱${totalPrice.toLocaleString()} paid via ${paymentMethodDisplay}`, 'success', 4000);
-                        
-                        showInvoice({
-                            check_in_date: checkIn,
-                            check_out_date: checkOut,
-                            user_name: name,
-                            user_email: email,
-                            user_phone: phone,
-                            guests: guests,
-                            price_per_night: price,
-                            extra_guests: extraGuests,
-                            extra_guest_total: extraGuestFeeTotal,
-                            total_price: totalPrice,
-                            nights: nights
-                        }, hotelName, document.getElementById('modalHotelLocation').textContent || hotelName, roomNumber, roomType, nights, totalPrice, paymentMethodDisplay, bookingRef.id);
-                        
+                        const bookingRef = await db.collection('bookings').add({ room_id: roomId, room_number: roomNumber, room_type: roomType, hotel_id: hotelId, hotel_name: hotelName, hotel_location: document.getElementById('modalHotelLocation').textContent || '', user_id: currentUser.uid, user_name: name, user_email: email, user_phone: phone, check_in_date: checkIn, check_out_date: checkOut, guests: guests, nights: nights, price_per_night: price, room_capacity: roomCapacity, extra_guests: extraGuests, extra_guest_fee_per_night: EXTRA_GUEST_FEE, extra_guest_total: extraGuestFeeTotal, total_price: totalPrice, payment_method: selectedPaymentMethod, payment_status: 'paid', status: 'confirmed', booking_date: new Date().toISOString() });
+                        let paymentMethodDisplay = selectedPaymentMethod === 'credit_card' ? '💳 Credit Card' : (selectedPaymentMethod === 'gcash' ? '📱 GCash' : (selectedPaymentMethod === 'paypal' ? '🅿️ PayPal' : '🏦 Bank Transfer'));
+                        showToast('Payment Successful!', '₱' + totalPrice.toLocaleString() + ' paid via ' + paymentMethodDisplay, 'success', 4000);
+                        showInvoice({ check_in_date: checkIn, check_out_date: checkOut, user_name: name, user_email: email, user_phone: phone, guests: guests, price_per_night: price, extra_guests: extraGuests, extra_guest_total: extraGuestFeeTotal, total_price: totalPrice, nights: nights }, hotelName, document.getElementById('modalHotelLocation').textContent || hotelName, roomNumber, roomType, nights, totalPrice, paymentMethodDisplay, bookingRef.id);
                         document.getElementById('bookingForm').reset();
                         closeBookingModal();
-                        
-                    } catch (error) { 
-                        showToast('Booking Error', error.message, 'error', 4000);
-                    }
+                    } catch (error) { showToast('Booking Error', error.message, 'error', 4000); }
                 }, 1500);
             });
         }
         
-        function escapeHtml(text) { if (!text) return ''; let div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+        function escapeHtml(text) { if (!text) return ''; const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
         
-        let input = document.getElementById('destinationInput');
-        let autocompleteList = document.getElementById('autocomplete-list');
+        const input = document.getElementById('destinationInput');
+        const autocompleteList = document.getElementById('autocomplete-list');
         if (input) {
             input.addEventListener('input', function() {
-                let value = this.value.toLowerCase();
+                const value = this.value.toLowerCase();
                 autocompleteList.innerHTML = '';
                 if (!value || value.length < 2) return;
-                let locations = new Set();
+                const locations = new Set();
                 for (let i = 0; i < allHotels.length; i++) {
                     if (allHotels[i].location) {
-                        let parts = allHotels[i].location.split(',');
+                        const parts = allHotels[i].location.split(',');
                         for (let p = 0; p < parts.length; p++) {
-                            let cleanPart = parts[p].trim();
+                            const cleanPart = parts[p].trim();
                             if (cleanPart.toLowerCase().indexOf(value) !== -1) locations.add(cleanPart);
                         }
                     }
                 }
                 let matches = [];
-                let locs = Array.from(locations);
+                const locs = Array.from(locations);
                 for (let i = 0; i < locs.length; i++) matches.push(locs[i]);
-                for (let i = 0; i < philippineDestinations.length; i++) {
-                    if (philippineDestinations[i].toLowerCase().indexOf(value) !== -1) matches.push(philippineDestinations[i]);
-                }
-                let uniqueMatches = [];
+                for (let i = 0; i < philippineDestinations.length; i++) { if (philippineDestinations[i].toLowerCase().indexOf(value) !== -1) matches.push(philippineDestinations[i]); }
+                const uniqueMatches = [];
                 for (let i = 0; i < matches.length; i++) { if (uniqueMatches.indexOf(matches[i]) === -1) uniqueMatches.push(matches[i]); }
-                uniqueMatches = uniqueMatches.slice(0, 10);
-                for (let i = 0; i < uniqueMatches.length; i++) {
-                    let match = uniqueMatches[i];
-                    let div = document.createElement('div');
+                const topMatches = uniqueMatches.slice(0, 10);
+                for (let i = 0; i < topMatches.length; i++) {
+                    const match = topMatches[i];
+                    const div = document.createElement('div');
                     div.textContent = match;
                     div.onclick = (function(m) { return function() { input.value = m; autocompleteList.innerHTML = ''; filterHotelsByDestination(m); document.getElementById('hotelsSection').scrollIntoView({ behavior: 'smooth' }); }; })(match);
                     autocompleteList.appendChild(div);
@@ -1315,7 +1125,7 @@ if (isset($_SESSION['user_role'])) {
             document.addEventListener('click', function(e) { if (e.target !== input) autocompleteList.innerHTML = ''; });
         }
         
-        let searchForm = document.getElementById('searchForm');
+        const searchForm = document.getElementById('searchForm');
         if (searchForm) { searchForm.addEventListener('submit', function(e) { e.preventDefault(); performSearch(); return false; }); }
         
         initDatePickers();

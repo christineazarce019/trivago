@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In | Luxestay</title>
+    <title>Sign In | Trivago</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -34,7 +34,7 @@
 </head>
 <body>
     <div class="container">
-        <div class="logo"><span class="logo-icon">L</span><span class="logo-text">Luxestay</span></div>
+        <div class="logo"><span class="logo-icon">T</span><span class="logo-text">Trivago</span></div>
         <div class="card">
             <div id="messageContainer"></div>
             <div class="tabs">
@@ -56,8 +56,9 @@
                     <div class="form-group"><label>Password</label><input type="password" id="regPassword" required></div>
                     <div class="form-group"><label>I want to</label>
                         <select id="role">
-                            <option value="traveller">Book hotels as a traveler</option>
-                            <option value="owner">List my hotels as a business owner</option>
+                            <option value="traveller">✈️ Book hotels as a traveler</option>
+                            <option value="owner">🏨 List my hotels as a business owner</option>
+                            <option value="admin">👑 Administrator (Manage platform)</option>
                         </select>
                     </div>
                     <button type="submit" class="btn">Create account</button>
@@ -89,8 +90,8 @@
         const auth = firebase.auth();
         const db = firebase.firestore();
         
-const API_URL = 'http://localhost/TRIVAGO/api';     
-   
+        const API_URL = 'http://localhost/TRIVAGO/api';
+        
         function showMessage(message, isError = true) {
             const container = document.getElementById('messageContainer');
             container.innerHTML = `<div class="${isError ? 'error' : 'success'}">${message}</div>`;
@@ -110,7 +111,7 @@ const API_URL = 'http://localhost/TRIVAGO/api';
             }
         }
         
-        // SIGN IN
+        // SIGN IN - Redirects based on role (admin, owner, traveller)
         document.getElementById('signinForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = document.getElementById('signinEmail').value;
@@ -129,7 +130,7 @@ const API_URL = 'http://localhost/TRIVAGO/api';
                 
                 if (userDoc.exists) {
                     const userData = userDoc.data();
-                    const role = userData.role;
+                    const role = userData.role; // 'admin', 'owner', or 'traveller'
                     const name = `${userData.first_name} ${userData.last_name}`;
                     
                     // Set PHP session
@@ -146,8 +147,11 @@ const API_URL = 'http://localhost/TRIVAGO/api';
                     
                     showMessage('Login successful! Redirecting...', false);
                     
+                    // Redirect based on role
                     setTimeout(() => {
-                        if (role === 'owner') {
+                        if (role === 'admin') {
+                            window.location.href = 'admin.php';
+                        } else if (role === 'owner') {
                             window.location.href = 'owner-dashboard.php';
                         } else {
                             window.location.href = 'index.php';
@@ -172,7 +176,7 @@ const API_URL = 'http://localhost/TRIVAGO/api';
             }
         });
         
-        // SIGN UP - Fixed version with better error handling
+        // SIGN UP - Creates user with role (admin, owner, or traveller)
         document.getElementById('signupForm').addEventListener('submit', async (e) => {
             e.preventDefault();
             const firstName = document.getElementById('firstName').value;
@@ -192,12 +196,12 @@ const API_URL = 'http://localhost/TRIVAGO/api';
                 
                 console.log('User created:', user.uid);
                 
-                // 2. Save user data to Firestore
+                // 2. Save user data to Firestore with role
                 const userData = {
                     first_name: firstName,
                     last_name: lastName,
                     email: email,
-                    role: role,
+                    role: role, // 'admin', 'owner', or 'traveller'
                     created_at: new Date().toISOString(),
                     status: 'active'
                 };
