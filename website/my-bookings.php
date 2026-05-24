@@ -15,7 +15,7 @@ $user_id = $_SESSION['user_id'];
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Bookings | Luxestay</title>
+    <title>My Bookings | Trivago</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -82,8 +82,8 @@ $user_id = $_SESSION['user_id'];
     <div class="top-nav">
         <div class="nav-container">
             <a href="index.php" class="logo">
-                <div class="logo-icon">L</div>
-                <span class="logo-text">Luxestay</span>
+                <div class="logo-icon">T</div>
+                <span class="logo-text">Trivago</span>
             </a>
             <div class="user-info">
                 <span class="user-name">✈️ <?php echo htmlspecialchars($user_name); ?></span>
