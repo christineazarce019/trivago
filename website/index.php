@@ -134,7 +134,9 @@ if (isset($_SESSION['user_role'])) {
             font-weight: 600;
             width: 100%;
             cursor: pointer;
+            transition: background 0.2s;
         }
+        .btn-search:hover { background: #8B7665; }
         .section { padding: 80px 0; }
         .section-header {
             display: flex;
@@ -189,7 +191,7 @@ if (isset($_SESSION['user_role'])) {
         .hotel-card img { width: 100%; height: 220px; object-fit: cover; }
         .hotel-info { padding: 20px; }
         .hotel-name { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
-        .hotel-location { color: #8B7E72; font-size: 14px; margin-bottom: 12px; }
+        .hotel-location { color: #8B7E72; font-size: 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 4px; }
         .rating { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
         .stars { color: #FFB800; font-weight: 600; }
         .amenities { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
@@ -202,7 +204,7 @@ if (isset($_SESSION['user_role'])) {
         }
         .original-price { text-decoration: line-through; font-size: 14px; color: #999; }
         .current-price { font-size: 24px; font-weight: 700; color: #A08B7A; }
-        .btn-view { background: #A08B7A; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; }
+        .btn-view { background: #A08B7A; color: white; border: none; padding: 10px 20px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
         .btn-view:hover { background: #8B7665; }
         .footer {
             background: #5A4A3A;
@@ -211,6 +213,7 @@ if (isset($_SESSION['user_role'])) {
             text-align: center;
         }
         .loading { text-align: center; padding: 60px; background: white; border-radius: 24px; }
+        .no-results { text-align: center; padding: 60px; background: white; border-radius: 24px; color: #6B7280; }
         
         /* Modal Styles */
         .modal {
@@ -250,6 +253,30 @@ if (isset($_SESSION['user_role'])) {
         .availability { padding: 12px; background: #F3F4F6; border-radius: 8px; margin-bottom: 16px; text-align: center; }
         .available { color: #10B981; font-weight: 600; }
         .unavailable { color: #EF4444; font-weight: 600; }
+        
+        /* Autocomplete styles */
+        .autocomplete-items {
+            position: absolute;
+            background: white;
+            border: 1px solid #E0D5C8;
+            border-radius: 16px;
+            max-height: 200px;
+            overflow-y: auto;
+            width: 100%;
+            z-index: 99;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .autocomplete-items div {
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .autocomplete-items div:hover {
+            background: #F0EBE3;
+        }
         
         @media (max-width: 1024px) {
             .destinations-grid { grid-template-columns: repeat(2,1fr); }
@@ -304,6 +331,7 @@ if (isset($_SESSION['user_role'])) {
                         <div class="search-field">
                             <label>Destination</label>
                             <input type="text" name="destination" id="destinationInput" placeholder="Where to?" autocomplete="off">
+                            <div id="autocomplete-list" class="autocomplete-items"></div>
                         </div>
                         <div class="search-field">
                             <label>Check‑in</label>
@@ -405,7 +433,6 @@ if (isset($_SESSION['user_role'])) {
         const firebaseConfig = {
             apiKey: "AIzaSyAOrynwjsSc5wV9wffOAQwDTJ_jqlfg-fY",
             authDomain: "trivago-hotel-booking.firebaseapp.com",
-            databaseURL: "https://trivago-hotel-booking-default-rtdb.firebaseio.com",
             projectId: "trivago-hotel-booking",
             storageBucket: "trivago-hotel-booking.firebasestorage.app",
             messagingSenderId: "583688036856",
@@ -418,6 +445,7 @@ if (isset($_SESSION['user_role'])) {
         
         const destinationsList = ["Maldives", "Santorini", "Bali", "Dubai", "Paris", "New York", "Tokyo", "Phuket", "Barcelona", "Rome", "London", "Singapore", "Sydney", "Cape Town", "Bangkok", "Istanbul", "Los Angeles", "Miami", "Amsterdam", "Vienna"];
         let currentUser = null;
+        let allHotels = [];
         
         // Get current user
         auth.onAuthStateChanged((user) => {
@@ -428,11 +456,12 @@ if (isset($_SESSION['user_role'])) {
             }
         });
         
+        // Load destinations (static for now)
         async function loadDestinations() {
             const destinationsHtml = destinationsList.slice(0, 8).map((dest, index) => `
                 <div class="dest-card" onclick="searchByDestination('${dest}')">
                     <img src="https://picsum.photos/400/320?random=${index}" alt="${dest}">
-                    <div class="dest-info"><h3>${escapeHtml(dest)}</h3><p>${Math.floor(Math.random() * 50) + 10} properties</p></div>
+                    <div class="dest-info"><h3>${escapeHtml(dest)}</h3><p>Explore hotels</p></div>
                 </div>
             `).join('');
             document.getElementById('destinations-grid').innerHTML = destinationsHtml;
@@ -440,61 +469,91 @@ if (isset($_SESSION['user_role'])) {
         
         function searchByDestination(destination) {
             document.getElementById('destinationInput').value = destination;
-            loadHotels(destination);
+            filterHotelsByDestination(destination);
         }
         
-        async function loadHotels(destination = '') {
+        // Load hotels from Firebase (only approved hotels)
+        async function loadHotelsFromFirebase() {
             try {
-                let hotelsRef = db.collection('hotels');
-                let q = hotelsRef.where('status', '==', 'approved');
-                
+                const hotelsRef = db.collection('hotels');
+                const q = hotelsRef.where('status', '==', 'approved');
                 const snapshot = await q.get();
-                let hotels = [];
-                snapshot.forEach(doc => hotels.push({ id: doc.id, ...doc.data() }));
                 
-                // Filter by destination if specified
-                if (destination) {
-                    hotels = hotels.filter(h => h.location.toLowerCase().includes(destination.toLowerCase()));
-                }
-                
-                // Get all bookings to check availability
-                const bookingsSnapshot = await db.collection('bookings').get();
-                const bookings = {};
-                bookingsSnapshot.forEach(doc => {
-                    const booking = doc.data();
-                    if (!bookings[booking.hotel_id]) bookings[booking.hotel_id] = [];
-                    bookings[booking.hotel_id].push(booking);
+                allHotels = [];
+                snapshot.forEach(doc => {
+                    allHotels.push({ id: doc.id, ...doc.data() });
                 });
                 
-                if (hotels.length > 0) {
-                    document.getElementById('hotels-grid').innerHTML = hotels.map(hotel => `
-                        <div class="hotel-card">
-                            <img src="${hotel.image}" onerror="this.src='https://via.placeholder.com/380x220?text=Hotel'">
-                            <div class="hotel-info">
-                                <h3 class="hotel-name">${escapeHtml(hotel.name)}</h3>
-                                <p class="hotel-location">📍 ${escapeHtml(hotel.location)} • ${hotel.reviews || 0} reviews</p>
-                                <div class="rating"><span class="stars">${'★'.repeat(Math.floor(hotel.rating || 0))}${'☆'.repeat(5 - Math.floor(hotel.rating || 0))}</span> ${hotel.rating || 0}</div>
-                                <div class="amenities">${(hotel.amenities || []).slice(0,3).map(a => `<span class="amenity">${escapeHtml(a)}</span>`).join('')}</div>
-                                <div class="price-section">
-                                    <div>
-                                        <span class="original-price">$${hotel.originalPrice}</span>
-                                        <span class="current-price">$${hotel.price}</span>
-                                        <span style="font-size:14px;">/night</span>
-                                    </div>
-                                    <button class="btn-view" onclick="openBookingModal('${hotel.id}', '${escapeHtml(hotel.name)}', ${hotel.price})">Book Now</button>
-                                </div>
-                            </div>
-                        </div>
-                    `).join('');
-                } else {
-                    document.getElementById('hotels-grid').innerHTML = '<div class="loading">No hotels found. Try a different destination!</div>';
+                // Sort by rating (highest first)
+                allHotels.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+                
+                displayHotels(allHotels);
+                
+                if (allHotels.length === 0) {
+                    document.getElementById('hotels-grid').innerHTML = '<div class="no-results">No hotels available yet. Check back soon!</div>';
                 }
+                
             } catch (error) {
-                console.error(error);
-                document.getElementById('hotels-grid').innerHTML = '<div class="loading">Error loading hotels</div>';
+                console.error('Error loading hotels:', error);
+                document.getElementById('hotels-grid').innerHTML = '<div class="no-results">Error loading hotels. Please refresh the page.</div>';
             }
         }
         
+        function displayHotels(hotels) {
+            if (hotels.length === 0) {
+                document.getElementById('hotels-grid').innerHTML = '<div class="no-results">No hotels found. Try a different destination!</div>';
+                return;
+            }
+            
+            const hotelsHtml = hotels.map(hotel => `
+                <div class="hotel-card">
+                    <img src="${hotel.image}" onerror="this.src='https://via.placeholder.com/380x220?text=Hotel+Image'">
+                    <div class="hotel-info">
+                        <h3 class="hotel-name">${escapeHtml(hotel.name)}</h3>
+                        <p class="hotel-location">📍 ${escapeHtml(hotel.location)} • ${hotel.reviews || 0} reviews</p>
+                        <div class="rating">
+                            <span class="stars">${'★'.repeat(Math.floor(hotel.rating || 0))}${'☆'.repeat(5 - Math.floor(hotel.rating || 0))}</span>
+                            <span>${hotel.rating || 0}/5</span>
+                        </div>
+                        <div class="amenities">
+                            ${(hotel.amenities || []).slice(0, 3).map(a => `<span class="amenity">${escapeHtml(a)}</span>`).join('')}
+                        </div>
+                        <div class="price-section">
+                            <div>
+                                <span class="original-price">$${hotel.originalPrice}</span>
+                                <span class="current-price">$${hotel.price}</span>
+                                <span style="font-size:14px;">/night</span>
+                            </div>
+                            <button class="btn-view" onclick="openBookingModal('${hotel.id}', '${escapeHtml(hotel.name)}', ${hotel.price})">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('hotels-grid').innerHTML = hotelsHtml;
+        }
+        
+        function filterHotelsByDestination(destination) {
+            if (!destination || destination === '') {
+                displayHotels(allHotels);
+                return;
+            }
+            
+            const filtered = allHotels.filter(hotel => 
+                hotel.location.toLowerCase().includes(destination.toLowerCase()) ||
+                hotel.name.toLowerCase().includes(destination.toLowerCase())
+            );
+            displayHotels(filtered);
+        }
+        
+        // Search form handler
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const destination = document.getElementById('destinationInput').value;
+            filterHotelsByDestination(destination);
+        });
+        
+        // Check availability
         async function checkAvailability(hotelId, checkIn, checkOut) {
             const bookingsRef = db.collection('bookings');
             const q = bookingsRef.where('hotel_id', '==', hotelId);
@@ -509,6 +568,7 @@ if (isset($_SESSION['user_role'])) {
                 const bookingCheckIn = new Date(booking.check_in);
                 const bookingCheckOut = new Date(booking.check_out);
                 
+                // Check if dates overlap
                 if ((checkInDate >= bookingCheckIn && checkInDate < bookingCheckOut) ||
                     (checkOutDate > bookingCheckIn && checkOutDate <= bookingCheckOut) ||
                     (checkInDate <= bookingCheckIn && checkOutDate >= bookingCheckOut)) {
@@ -624,19 +684,13 @@ if (isset($_SESSION['user_role'])) {
                     booking_date: new Date().toISOString()
                 });
                 
-                alert(`Booking confirmed! Total: $${totalPrice} for ${nights} nights`);
+                alert(`✅ Booking confirmed!\n\nHotel: ${hotelName}\nDates: ${checkIn} to ${checkOut}\nNights: ${nights}\nTotal: $${totalPrice}\n\nA confirmation has been sent to your email.`);
                 closeBookingModal();
-                loadHotels();
+                loadHotelsFromFirebase();
             } catch (error) {
                 console.error(error);
                 alert('Error making booking: ' + error.message);
             }
-        });
-        
-        document.getElementById('searchForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const destination = document.getElementById('destinationInput').value;
-            loadHotels(destination);
         });
         
         function escapeHtml(text) {
@@ -646,41 +700,46 @@ if (isset($_SESSION['user_role'])) {
             return div.innerHTML;
         }
         
-        // Autocomplete
+        // Autocomplete for destination input
         const input = document.getElementById('destinationInput');
+        const autocompleteList = document.getElementById('autocomplete-list');
+        
         if (input) {
-            let autocompleteList = null;
             input.addEventListener('input', function() {
-                if (!autocompleteList) {
-                    autocompleteList = document.createElement('div');
-                    autocompleteList.className = 'autocomplete-items';
-                    autocompleteList.style.cssText = 'position:absolute; background:white; border:1px solid #E0D5C8; border-radius:16px; max-height:200px; overflow-y:auto; width:100%; z-index:99;';
-                    input.parentNode.style.position = 'relative';
-                    input.parentNode.appendChild(autocompleteList);
-                }
                 const value = this.value.toLowerCase();
                 autocompleteList.innerHTML = '';
                 if (!value) return;
-                const matches = destinationsList.filter(dest => dest.toLowerCase().startsWith(value));
+                
+                const matches = destinationsList.filter(dest => dest.toLowerCase().includes(value));
                 matches.forEach(match => {
                     const div = document.createElement('div');
                     div.textContent = match;
-                    div.style.padding = '10px 16px';
-                    div.style.cursor = 'pointer';
-                    div.onclick = () => { input.value = match; autocompleteList.innerHTML = ''; loadHotels(match); };
+                    div.addEventListener('click', () => {
+                        input.value = match;
+                        autocompleteList.innerHTML = '';
+                        filterHotelsByDestination(match);
+                    });
                     autocompleteList.appendChild(div);
                 });
             });
-            document.addEventListener('click', (e) => { if (autocompleteList && e.target !== input) autocompleteList.innerHTML = ''; });
+            
+            document.addEventListener('click', (e) => {
+                if (e.target !== input) {
+                    autocompleteList.innerHTML = '';
+                }
+            });
         }
         
         // Set min date for check-in to today
         const today = new Date().toISOString().split('T')[0];
-        document.getElementById('checkIn').min = today;
-        document.getElementById('checkOut').min = today;
+        const checkInField = document.getElementById('checkIn');
+        const checkOutField = document.getElementById('checkOut');
+        if (checkInField) checkInField.min = today;
+        if (checkOutField) checkOutField.min = today;
         
+        // Initialize
         loadDestinations();
-        loadHotels();
+        loadHotelsFromFirebase();
     </script>
 </body>
 </html>
